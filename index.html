@@ -87,13 +87,13 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}
     <div><strong id="k1">–</strong>Currículo original</div>
     <div><strong id="k2">–</strong>Requisitos obrigatórios</div>
     <div><strong id="k3">–</strong>Termos da vaga cobertos</div>
-    <div><strong id="k4">–</strong>Perguntas para você</div>
+    <div><strong id="k4">–</strong>Ajustes para revisar</div>
    </div>
   </div>
  </div>
 </header>
 <nav class="nav"><div class="wrap">
- <a href="#diagnostico">1. Diagnóstico</a><a href="#complete">2. Complete o que falta</a><a href="#novo">3. Novo currículo</a><a href="#ia">Polimento com IA grátis</a><a href="#base">Currículo lido</a>
+ <a href="#diagnostico">1. Diagnóstico</a><a href="#complete">2. Ajustes</a><a href="#novo">3. Novo currículo</a><a href="#ia">Polimento com IA grátis</a><a href="#base">Currículo lido</a>
 </div></nav>
 
 <style>
@@ -138,18 +138,48 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}
 .opts input{width:20px;height:20px;flex:none}
 .qx{display:grid;gap:8px}.qx textarea{min-height:84px;font-size:15px}
 .hint{font-size:13px;color:var(--warn)}
+.gh{margin:34px 0 4px}.gh:first-of-type{margin-top:8px}
+.prev{font-size:14px;background:var(--soft);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.prev b{font-weight:600}.prev .q2{color:var(--mut)}
+.qc .wh{font-size:13px;color:var(--mut)}
+.qc .why{font-size:15px}
+.qc .tx{font-size:15px;border-left:3px solid var(--coral);padding-left:10px}
+.qc.skip{opacity:.65}.qc.cutd{border-color:var(--coral);box-shadow:inset 4px 0 0 var(--coral)}
+#sumBox blockquote{font-size:15px;color:var(--ink);margin:0 0 8px 30px}
+#sumOwn{min-height:110px}
 </style>
 <section id="complete"><div class="wrap">
- <h2>Complete o que falta</h2>
- <p class="lead">A vaga pede estes itens e o seu currículo não mostra. Se você fez algo parecido, conte em uma frase, começando com um verbo. A frase entra na experiência que você escolher, já no novo currículo. Se não fez, marque “não tenho”: o programa nunca inventa.</p>
+ <h2>Ajustes no currículo</h2>
+ <p class="lead">Responda o que fizer sentido. O programa ajusta a pontuação, o tempo verbal e o enchimento do que você escrever. Se a sua frase repetir algo que já está no currículo, ele junta as duas e mantém a palavra da vaga. Nada é inventado.</p>
+ <h3 class="gh">O que a vaga pede e não aparece</h3>
+ <p class="note">Se você fez, conte em uma frase. Se já está no currículo com outras palavras, o programa mostra o tópico para você ajustar.</p>
  <div class="qs" id="qs"></div>
- <div class="qc" style="margin-top:16px" id="extraBox">
-  <h3>Mais alguma experiência útil para esta vaga?</h3>
+ <h3 class="gh">O que está faltando no seu currículo</h3>
+ <p class="note">Itens que o sistema ou o recrutador costumam procurar. Se não fizer sentido no seu caso, marque “Isso não é um problema”.</p>
+ <div class="qs" id="fx"></div>
+ <h3 class="gh">O que pode sair desta versão</h3>
+ <p class="note">Trechos que, para esta vaga, quase certamente serão ignorados por quem lê. Tirar daqui não apaga do seu currículo base.</p>
+ <div class="qs" id="cut"></div>
+ <h3 class="gh">Mais alguma experiência útil para esta vaga?</h3>
+ <div class="qc" id="extraBox">
   <p class="note" style="margin:0">Algo que você fez e não está no currículo: um projeto, uma tarefa, uma ferramenta.</p>
   <div id="extras"></div>
-  <div class="row"><button id="addExtra">Adicionar experiência</button><button class="pri" id="commit">Guardar tudo no meu currículo base</button></div>
-  <p class="note" id="commitMsg" style="margin:0">As respostas já entram no novo currículo. “Guardar” grava de vez no currículo base, para usar nas próximas vagas.</p>
+  <div class="row"><button id="addExtra">Adicionar experiência</button></div>
  </div>
+ <h3 class="gh">Novo resumo profissional</h3>
+ <div class="qc" id="sumBox">
+  <p class="note" style="margin:0">Escrito para a pessoa que lê: cargo, tempo de experiência, formação, ferramentas e um resultado concreto. É gerado de novo a cada resposta acima.</p>
+  <div class="opts">
+   <label><input type="radio" name="sm" value="sug"> Usar o resumo sugerido</label>
+   <blockquote id="sumSug"></blockquote>
+   <label><input type="radio" name="sm" value="orig"> Manter o meu resumo original</label>
+   <blockquote id="sumOrig"></blockquote>
+   <label><input type="radio" name="sm" value="own"> Escrever o meu</label>
+   <textarea id="sumOwn" placeholder="Escreva o seu resumo. Comece pelo cargo da vaga."></textarea>
+  </div>
+ </div>
+ <div class="row" style="margin-top:20px"><button class="pri" id="commit">Guardar respostas no meu currículo base</button><a class="btn" href="#novo" style="text-decoration:none">Ver o novo currículo</a></div>
+ <p class="note" id="commitMsg">As respostas já entram no novo currículo. “Guardar” grava de vez no currículo base, para usar nas próximas vagas. Os cortes e o resumo valem só para esta vaga.</p>
 </div></section>
 
 <style>
@@ -181,8 +211,7 @@ html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}
     <p class="note" id="xNote" style="margin:6px 0 0">Para colar nos campos da Gupy, use “Copiar texto”.</p></div>
    <div><span class="lbl">Ajustes de linguagem aplicados</span><ul class="adj" id="adj"></ul></div>
    <div id="aiNote"></div>
-   <div><label for="sum">Resumo profissional</label><textarea id="sum"></textarea>
-    <div class="row" style="margin-top:8px"><button id="regen">Gerar de novo</button></div></div>
+
    <div><span class="lbl">Experiências incluídas</span><div id="exps"></div></div>
    <div><label for="maxOld">Tópicos nas experiências mais antigas: <span id="maxOldV"></span></label>
     <input type="range" id="maxOld" min="1" max="8" step="1" style="width:100%;height:44px"></div>
@@ -262,6 +291,7 @@ Finanças: Fluxo de Caixa, Conciliação Bancária, Contas a Pagar, Orçamento
 * Auxiliar Administrativa | Comércio Exemplo S.A. | São Paulo – SP | Janeiro/2020 – Fevereiro/2022
 - Emitir boletos e acompanhar a cobrança de clientes.
 - Organizar notas fiscais e documentos da área financeira.
+- Atender o telefone e repor materiais de escritório.
 
 == Formação acadêmica
 * Bacharelado em Administração | Universidade Exemplo | São Paulo – SP | Conclusão: Dezembro/2023
@@ -538,6 +568,138 @@ async function readDocx(buf){
  return{lines,meta:{src:'docx',tables:doc.getElementsByTagNameNS(W,'tbl').length,images:doc.getElementsByTagNameNS(W,'drawing').length,chars:lines.reduce((a,l)=>a+l.s.length,0),pages:Math.ceil(lines.reduce((a,l)=>a+l.s.length,0)/3800)}};
 }
 
+/* ===== redação por regras ===== */
+const STOP=new Set("a o e os as de da do das dos em no na nos nas um uma uns umas por para pelo pela pelos pelas com sem se que ou ao aos sua seu suas seus como mais menos entre ate apos sobre cada esta este isso essa esse muito bem tambem quando onde qual todo toda todos todas forma area empresa realizar gerir".split(' '));
+const IRR={fiz:'fazer',fazia:'fazer',fez:'fazer',fui:'ser',era:'ser',foi:'ser',tive:'ter',tinha:'ter',teve:'ter',pus:'pôr',punha:'pôr',trouxe:'trazer',dei:'dar',dava:'dar',vi:'ver',mantive:'manter',mantinha:'manter',geri:'gerir',estive:'estar',estava:'estar',fiquei:'ficar',ficava:'ficar',consegui:'conseguir',segui:'seguir',dirigi:'dirigir'};
+const ERV=/^(receb|atend|desenvolv|resolv|promov|escrev|vend|entend|aprend|respond|conhec|estabelec|fornec|esclarec|compreend|defend|preench|perd|escolh|corr|devolv|envolv|absorv|ofere|abastec|favorec|met|bat|cresc|proced|exced|suspend|depend|prevalec|aparec)$/;
+function toInf(w,loose){const l=w.toLowerCase();if(IRR[l])return IRR[l];if(l.length<5)return null;let m;
+ if((m=l.match(/^(.+)(ei|ava|ou|ando)$/)))return m[1]+'ar';
+ if((m=l.match(/^(.+)(endo|eu)$/)))return m[1]+'er';
+ if((m=l.match(/^(.+)(indo|iu)$/)))return m[1]+'ir';
+ if(!loose&&/(ria|cia|gia|nia|ssia)$/.test(l))return null;
+ if((m=l.match(/^(.+?)(ia|i)$/)))return m[1]+(ERV.test(m[1])?'er':'ir');
+ return null}
+const PAST={fazer:'fiz',ser:'fui',ter:'tive',dar:'dei',ver:'vi',pôr:'pus',trazer:'trouxe',manter:'mantive',estar:'estive'};
+const toPast=w=>{const l=w.toLowerCase();if(PAST[l])return PAST[l];if(/ar$/.test(l))return l.slice(0,-2)+'ei';if(/(er|ir)$/.test(l))return l.slice(0,-2)+'i';return null};
+const ADV={manual:'manualmente',automatica:'automaticamente',diaria:'diariamente',mensal:'mensalmente',semanal:'semanalmente',eficiente:'com eficiência',organizada:'com organização'};
+const WORDY=[[/(^|\s)(eu|nós)\s+/gi,'$1'],[/\b(basicamente|praticamente|realmente|literalmente|meio que)\s+/gi,''],[/\bmuito\s+/gi,''],
+ [/\bcom o (objetivo|intuito|prop[oó]sito) de\b/gi,'para'],[/\bcom a finalidade de\b/gi,'para'],[/\ba fim de\b/gi,'para'],[/\bde modo a\b/gi,'para'],
+ [/\bno que diz respeito (a|ao|à)\b/gi,'em'],[/\bem rela[cç][aã]o (a|ao|à)\b/gi,'sobre'],[/\buma s[eé]rie de\b/gi,'vários'],[/\bjunto (com|ao|à)\b/gi,'com'],
+ [/\bde forma (manual|autom[aá]tica|di[aá]ria|mensal|semanal|eficiente|organizada)\b/gi,(x,a)=>ADV[norm(a).trim()]||x],[/\bdentre outr[ao]s( coisas| atividades)?\b/gi,'']];
+const N2V={controle:'controlar',acompanhamento:'acompanhar',gestao:'gerir',gerenciamento:'gerenciar',analise:'analisar',conciliacao:'conciliar',emissao:'emitir',elaboracao:'elaborar',organizacao:'organizar',agendamento:'agendar',lancamento:'lançar',lancamentos:'lançar',cobranca:'cobrar',negociacao:'negociar',implantacao:'implantar',implementacao:'implementar',parametrizacao:'parametrizar',monitoramento:'monitorar',atendimento:'atender',apuracao:'apurar',conferencia:'conferir',baixa:'baixar',projecao:'projetar',planejamento:'planejar',levantamento:'levantar',fechamento:'fechar',pagamento:'pagar',pagamentos:'pagar',recebimento:'receber',registro:'registrar',calculo:'calcular',revisao:'revisar',criacao:'criar',coordenacao:'coordenar',supervisao:'supervisionar',treinamento:'treinar',auditoria:'auditar',administracao:'administrar'};
+const LEAD=/^(?:eu\s+)?(?:fazia|fiz|realizava|realizei|executava|executei|fazer|realizar|executar|(?:era|fui|ficava|fiquei)?\s*respons[aá]vel (?:por|pela|pelo|pelos|pelas)|cuidava d[aoe]s?|cuidei d[aoe]s?)\s+(?:(?:o|a|os|as)\s+)?(\S+)\s+(d[eoa]s?)\s+/i;
+function polish(t,style){
+ let s=String(t||'').replace(/\s+/g,' ').trim().replace(/^[-•*●]\s*/,'');if(!s)return'';
+ for(const[a,b]of WORDY)s=s.replace(a,b);s=s.trim();
+ const m=s.match(LEAD);if(m){const v=N2V[norm(m[1]).trim()];if(v){const art={de:'',do:'o ',da:'a ',dos:'os ',das:'as '}[m[2].toLowerCase()]||'';s=v+' '+art+s.slice(m[0].length)}}
+ const w=s.split(' '),w2=(w[1]||'').toLowerCase();let inf=toInf(w[0]);
+ if(inf&&/(ia|i)$/i.test(w[0])&&/^(de|da|do|das|dos|em)$/.test(w2))inf=null;
+ if(inf){w[0]=inf;if(w2==='e'&&w[2]){const i2=toInf(w[2],1);if(i2)w[2]=i2}}if(style==='past'&&/(ar|er|ir|pôr)$/i.test(w[0])){const p=toPast(w[0]);if(p)w[0]=p}
+ s=w.join(' ').replace(/\s+([,.;:!?])/g,'$1').replace(/([,;:])(?=[^\s\d])/g,'$1 ').replace(/,{2,}/g,',').replace(/\s+/g,' ').trim().replace(/[,;:\s]+$/,'');
+ if(!s)return'';s=s[0].toUpperCase()+s.slice(1);if(!/[.!?]$/.test(s))s+='.';return s}
+function detectStyle(R){let inf=0,past=0;expItems(R).forEach(it=>it.b.forEach(b=>{const w=(b.split(' ')[0]||'').toLowerCase();if(/(ar|er|ir)$/.test(w))inf++;else if(toInf(w))past++}));return past>inf?'past':'inf'}
+const stemSet=s=>{const w=norm(s).trim().split(' ');w.shift();return new Set(w.filter(x=>x.length>3&&!STOP.has(x)).map(x=>x.slice(0,5)))};
+function similar(R,txt,min,minN=2){const u=stemSet(txt);if(u.size<2)return null;let best=null;
+ expItems(R).forEach((it,i)=>it.b.forEach((b,k)=>{const B=stemSet(b);let n=0;u.forEach(x=>B.has(x)&&n++);const sc=n/Math.max(1,Math.min(u.size,B.size));if(n>=minN&&(!best||sc>best.sc))best={i,k,sc,b,cargo:it.f[0]}}));
+ return best&&best.sc>=min?best:null}
+const lowerLead=s=>/^[A-Z]{2}/.test(s)?s:s[0].toLowerCase()+s.slice(1);
+const merge=(b,a)=>b.replace(/[.;\s]+$/,'')+', além de '+lowerLead(a.replace(/[.\s]+$/,''))+'.';
+const words=s=>String(s).trim().split(/\s+/).length;
+const joinMode=(sim,j)=>!sim?'sep':j==null||j===true?(j==null&&sim.sc>=.75?'skip':'join'):j===false?'sep':j;
+function sameCand(R,t){if(!t.line)return null;const parts=t.line.split(/[,;()]/).filter(x=>cnt(norm(x),t.e));if(!parts.length)return null;
+ const u=stemSet('x '+parts[0]);if(u.size<2)return null;let best=null;
+ expItems(R).forEach((it,i)=>it.b.forEach((b,k)=>{const B=stemSet(b);let n=0;u.forEach(x=>B.has(x)&&n++);if(n>=2&&n/u.size>=.6&&(!best||n>best.n))best={i,k,n,b,cargo:it.f[0]}}));return best}
+
+/* ===== aplicar respostas, correções e cortes ===== */
+const formItems=R=>R.secoes.filter(s=>s.k==='form').flatMap(s=>s.blocks.filter(b=>b.t==='item'));
+function applyEdits(R,st){
+ const ex=expItems(R),style=detectStyle(R),novos=[],comps=[];
+ const setB=(i,k,txt)=>{const old=ex[i].b[k],j=novos.indexOf(old);if(j>=0)novos.splice(j,1);ex[i].b[k]=txt;novos.push(txt)};
+ for(const[id,v]of Object.entries(st.fix||{})){if(!v||v.skip||!String(v.v||'').trim())continue;const[k,a,b]=id.split(':'),val=String(v.v).replace(/\s+/g,' ').trim();
+  if(k==='emp'&&ex[a])ex[a].f.splice(1,0,val);
+  else if(k==='per'&&ex[a])ex[a].f.push(val);
+  else if(k==='prev'){const fi=formItems(R)[a];if(fi)fi.f[fi.f.length-1]=val}
+  else if(k==='lnk')R.contato.linkedin=val.replace(/^https?:\/\/(www\.)?/,'');
+  else if(k==='lang'){let s=R.secoes.find(s=>s.k==='idiomas');if(!s){s={h:STD.idiomas,k:'idiomas',blocks:[]};R.secoes.push(s)}if(a==='0'&&s.blocks.length)s.blocks[0]={t:'p',x:val};else s.blocks.push({t:'p',x:val})}
+  else if(k==='num'&&ex[a]&&ex[a].b[b]!=null&&norm(val)!==norm(ex[a].b[b]))setB(+a,+b,polish(val,style))}
+ const addExp=(alvo,txt,join)=>{const p=polish(txt,style);if(!p)return;const sim=similar(R,p,.5),j=joinMode(sim,join);
+  if(sim&&j==='skip')return;if(sim&&j==='join')setB(sim.i,sim.k,merge(ex[sim.i].b[sim.k],p));else{const it=ex[+alvo||0];if(it){it.b.push(p);novos.push(p)}}};
+ for(const[t,a]of Object.entries(st.ans||{})){
+  if(a.r==='comp')comps.push(t);
+  else if(a.r==='same'&&a.ref&&String(a.stxt||'').trim()){const[i,k]=a.ref.split(':').map(Number);if(ex[i]&&ex[i].b[k]!=null)setB(i,k,polish(a.stxt,style))}
+  else if(a.r==='exp'&&String(a.txt||'').trim())addExp(a.alvo,a.txt,a.join)}
+ (st.extra||[]).forEach(x=>String(x.txt||'').trim()&&addExp(x.alvo,x.txt,x.join));
+ if(comps.length){let cs=R.secoes.find(s=>s.k==='comp');if(!cs){cs={h:STD.comp,k:'comp',blocks:[]};R.secoes.push(cs)}
+  let kv=cs.blocks.find(b=>b.t==='kv'&&b.a==='Outros conhecimentos');if(!kv){kv={t:'kv',a:'Outros conhecimentos',b:[]};cs.blocks.push(kv)}comps.forEach(c=>kv.b.includes(c)||kv.b.push(c))}
+ if(st.cut!==false){const rm=st.rm||{},fis=formItems(R);
+  for(const id of Object.keys(rm).filter(k=>rm[k])){const[k,a,b]=id.split(':');
+   if(k==='b'&&ex[a]&&ex[a].b[+b]!=null)ex[a].b[+b]=null;else if(k==='f'&&fis[a])fis[a]._rm=1;else if(k==='p'&&R.contato.outros)R.contato.outros[+a]=null}
+  ex.forEach(it=>it.b=it.b.filter(x=>x!=null));R.secoes.forEach(s=>s.blocks=s.blocks.filter(b=>!b._rm));R.contato.outros=(R.contato.outros||[]).filter(x=>x!=null)}
+ return{novos,style};
+}
+
+/* ===== o que falta no currículo ===== */
+function fixCards(R,terms,job){
+ const C=[],ex=expItems(R),now=new Date(),cy=now.getFullYear(),bs=s=>{const n=norm(s);return terms.reduce((a,t)=>a+(cnt(n,t.e)?t.imp:0),0)};
+ ex.forEach((it,i)=>{const hasD=/(19|20)\d{2}|atual/i.test(it.f[it.f.length-1]||'');
+  if(it.f.length<(hasD?3:2))C.push({id:'emp:'+i,t:`Empresa de “${it.f[0]}”`,d:'O sistema lê cargo e empresa como um par, e o recrutador estranha experiência sem empresa. Se foi autônomo ou freelancer, escreva isso.',ph:'Nome da empresa',k:'field'});
+  if(!hasD)C.push({id:'per:'+i,t:`Período de “${it.f[0]}”`,d:'Sem datas, o sistema não calcula o seu tempo de experiência, e muitos filtros usam esse número.',ph:'Ex.: Março/2022 – Atual',k:'field'})});
+ formItems(R).forEach((it,j)=>{const p=it.f[it.f.length-1]||'',y=+(p.match(/(19|20)\d{2}/)||[])[0];
+  if(/previs|cursando|andamento/i.test(p)&&y&&y<=cy)C.push({id:'prev:'+j,t:`Formação: “${it.f[0]}”`,d:`Consta “${p}”. Se você já concluiu, atualize: uma previsão para agora ou para o passado parece currículo desatualizado.`,v:'Conclusão: '+p.replace(/^.*?:\s*/,''),k:'field'})});
+ if(!R.contato.linkedin)C.push({id:'lnk',t:'Link do LinkedIn',d:'Recrutadores quase sempre abrem o LinkedIn depois da triagem. Sem o link, eles precisam procurar.',ph:'linkedin.com/in/seu-nome',k:'field'});
+ const ids=R.secoes.find(s=>s.k==='idiomas'),idt=ids?norm(ids.blocks.map(b=>b.x||'').join(' ')):'';
+ if(ids&&!/ (basico|intermediari|avancad|fluente|nativo|tecnico) /.test(idt))C.push({id:'lang:0',t:'Nível do idioma',d:'Sem o nível, o recrutador não sabe se você atende. Use básico, intermediário, avançado ou fluente.',v:ids.blocks.map(b=>b.x||'').join(' '),k:'field'});
+ if(!ids&&/ ingles /.test(norm(job)))C.push({id:'lang:new',t:'Nível de inglês',d:'A vaga cita inglês e o currículo não tem a seção de idiomas.',ph:'Ex.: Inglês: intermediário',k:'field'});
+ const cand=[];ex.slice(0,3).forEach((it,i)=>it.b.forEach((b,k)=>{if(!/\d/.test(b)&&bs(b)>0)cand.push({i,k,b,v:bs(b)})}));
+ cand.sort((a,b)=>b.v-a.v).slice(0,3).forEach(c=>C.push({id:`num:${c.i}:${c.k}`,t:'Tem um número para este tópico?',d:'Quantidade, valor, prazo ou volume fazem o recrutador parar no tópico. Edite o texto abaixo só se tiver o número real.',v:c.b,k:'text',where:ex[c.i].f[0]}));
+ return C;
+}
+
+/* ===== o que pode sair desta versão ===== */
+function cutCards(R,terms,cargo){
+ const C=[],ex=expItems(R),cy=new Date().getFullYear(),rel=s=>{const n=norm(s);return terms.reduce((a,t)=>a+(cnt(n,t.e)?t.imp:0),0)},anyLex=s=>LEX.some(e=>cnt(norm(s),e));
+ const top=terms.filter(t=>t.tag!=='Contexto'&&!t.e.x).slice(0,3).map(t=>t.e.t.toLowerCase()),vaga=cargo?`uma vaga de ${cargo}`:'esta vaga',pede=top.length?joinPt(top):'o que a vaga descreve';
+ if(!terms.length)return C;
+ ex.forEach((it,i)=>{const all=[it.f[0],...it.b];
+  if(it.b.length>1&&rel(all.join(' '))===0)C.push({id:'e:'+i,txt:it.f.join(' | '),where:'Experiência inteira',why:`Nenhum tópico desta experiência se liga a ${pede}. Se o currículo estiver longo, ela pode sair desta versão; o período sem ela pode ser explicado na entrevista.`,sc:3});
+  else it.b.forEach((b,k)=>{if(rel(b)>0||/\d/.test(b))return;const n=norm(b);
+   const basic=/ (materia(l|is) de escritorio|cafe|limpeza|recepcao|xerox|copias|malote|correspondencia|estagiarios|arquivo morto) /.test(n);
+   if(basic)C.push({id:`b:${i}:${k}`,txt:b,where:it.f[0],why:`Descreve uma tarefa de apoio básica. Para ${vaga}, quem lê procura ${pede}, e este tópico tira a atenção dos que mostram isso.`,sc:2});
+   else if(!anyLex(b))C.push({id:`b:${i}:${k}`,txt:b,where:it.f[0],why:`Não tem ligação com ${pede} nem traz resultado. Na leitura rápida, tende a ser pulado e deixa o bloco mais longo.`,sc:1})})});
+ const fis=formItems(R),sup=fis.some(f=>/bacharel|graduac|superior|tecnolog|licenciatura|mba|pos.gradua|mestrado/i.test(norm(f.f[0])));
+ fis.forEach((f,j)=>{const ys=(f.f.join(' ').match(/(19|20)\d{2}/g)||[]).map(Number),y=Math.max(...ys,0);
+  if(sup&&/ (tecnico|qualificacao|profissionalizante|ensino medio|curso livre) /.test(norm(f.f[0]))&&y&&y<cy-8&&rel(f.f.join(' ')+' '+f.b.join(' '))===0)
+   C.push({id:'f:'+j,txt:f.f.join(' | '),where:'Formação',why:`Com graduação, um curso de ${y} pesa pouco para quem lê: a formação mais alta já cobre o requisito. Tirar deixa a seção mais limpa.`,sc:1})});
+ (R.contato.outros||[]).forEach((x,j)=>{if(/cpf|\brg\b|estado civil|casad|solteir|\d{2} anos|idade|nascimento|nacionalidade|filhos/i.test(x))C.push({id:'p:'+j,txt:x,where:'Dados pessoais',why:'Não entra na triagem e pode gerar viés na seleção. Hoje o comum é deixar só nome, contato, cidade e LinkedIn.',sc:2})});
+ return C.sort((a,b)=>b.sc-a.sc).slice(0,6);
+}
+
+/* ===== resumo para leitura humana ===== */
+const V2N={gerir:'gestão',implementar:'implementação',automatizar:'automação',controlar:'controle',elaborar:'elaboração',estruturar:'estruturação',padronizar:'padronização',liderar:'liderança',desenvolver:'desenvolvimento',reduzir:'redução',emitir:'emissão',analisar:'análise',coordenar:'coordenação',negociar:'negociação',acompanhar:'acompanhamento',conciliar:'conciliação',organizar:'organização',criar:'criação',otimizar:'otimização',digitalizar:'digitalização',gerenciar:'gerenciamento',implantar:'implantação',planejar:'planejamento',monitorar:'monitoramento',projetar:'projeção'};
+const DE={o:'do',a:'da',os:'dos',as:'das'};
+function nominal(b){const w=b.replace(/\.$/,'').split(' '),v=toInf(w[0])||w[0].toLowerCase(),n=V2N[norm(v).trim()];if(!n||(w[1]||'').toLowerCase()==='e')return null;
+ const fem=/(ao|ise|anca|ura)$/.test(norm(n).trim());let rest=w.slice(1);const art=(rest[0]||'').toLowerCase();
+ rest=DE[art]?[DE[art],...rest.slice(1)]:['de',...rest];return(fem?'a ':'o ')+n+' '+rest.join(' ')}
+function humanSum(R,terms,o,orig){
+ const only=new Set(Object.entries(o.ans||{}).filter(([,a])=>a.r==='comp').map(([t])=>t)),allN=norm(flat(R));
+ const have=terms.filter(t=>cnt(allN,t.e)&&!only.has(t.e.t)&&!t.e.x),bs=s=>{const n=norm(s);return terms.reduce((a,t)=>a+(cnt(n,t.e)?t.imp:0),0)};
+ const areas=have.filter(t=>['fin','fisc','ges','proc'].includes(t.e.c)).slice(0,3).map(t=>lowerFirst(t.e.t,t.e.c));
+ let tools=have.filter(t=>['sis','tool'].includes(t.e.c)).map(t=>t.e.t);
+ if(tools.length<3)LEX.filter(e=>['sis','tool'].includes(e.c)&&cnt(allN,e)&&!tools.includes(e.t)).forEach(e=>tools.push(e.t));
+ if(tools.includes('ERP')&&tools.includes('SAP'))tools=tools.filter(x=>x!=='SAP').map(x=>x==='ERP'?'ERP SAP':x);
+ tools=tools.filter(x=>x!=='Pacote Office'||tools.length<3).slice(0,3);
+ const anos=careerYears(R),fi=formItems(R)[0];let form='';
+ if(fi){const c=fi.f[0].replace(/^(bacharelado|bacharel|graduação|graduacao|licenciatura|tecnólogo|tecnologo|curso superior)\s+(em|de)\s+/i,''),inst=(fi.f.join(' ').match(/\(([A-ZÀ-Ú]{2,})\)/)||[])[1]||fi.f[1]||'',now=/previs|cursando|andamento/i.test(fi.f[fi.f.length-1]||'');
+  form=now?`Graduação em ${c} em andamento${inst?' na '+inst:''}`:`Formação em ${c}${inst?' pela '+inst:''}`;var cursando=now}
+ const s1=`${o.cargo||'Profissional'}${anos>=1?` com ${anos} ano${anos>1?'s':''} de experiência`:''}${areas.length?` em ${joinPt(areas)}`:''}.`;
+ const s2=form?(typeof cursando!=='undefined'&&cursando?form+'.'+(tools.length?` Experiência com ${joinPt(tools)}.`:''):form+(tools.length?' e experiência com '+joinPt(tools):'')+'.'):tools.length?`Experiência com ${joinPt(tools)}.`:'';
+ const RES=/(reduz|aument|econom|elimin|gerando|ganho|melhor)/i;let best=null;
+ expItems(R).slice(0,3).forEach(it=>it.b.forEach(b=>{if(!/\d/.test(b))return;const nm=nominal(b);if(!nm)return;const v=bs(b)+(RES.test(b)?6:0)+(b.match(/\d+/g)||[]).length;if(!best||v>best.v)best={v,b,nm}}));
+ let s3='';if(best){const cl=best.nm.split(', ').map((c,j)=>j&&/\d/.test(c)?c.replace(/^.*?\be\s+(?=(reduz|aument|gerand|elimin|econom))/i,''):c);let keep=[cl[0],...cl.slice(1).filter(c=>/\d/.test(c)||RES.test(c))];while(keep.length>1&&words(keep.join(', '))>36)keep.splice(1,1);s3='Destaque para '+keep.join(', ').replace(/[.\s]+$/,'')+'.'}
+ const fm=String(orig||'').match(/foco em ([^.]+)/i);let s4='';if(fm){const it=fm[1].split(/,\s*|\s+e\s+/).slice(0,2);s4=`Perfil com foco em ${joinPt(it)}.`}
+ return[s1,s2,s3,s4].filter(Boolean).join(' ');
+}
+
 /* ===== adaptação ===== */
 const lowerFirst=(t,c)=>['tool','sis','lang'].includes(c)||/^[A-Z]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 const joinPt=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
@@ -546,41 +708,29 @@ function careerYears(R){let min=null;
  for(const it of expItems(R)){const d=norm(it.f[it.f.length-1]),m=d.match(new RegExp(`(?:(${MONTHS})\\s*(?:de\\s*)?|(\\d{1,2})\\s)?((?:19|20)\\d{2})`));
   if(!m)continue;const mo=m[1]?MI[m[1].slice(0,3)]:m[2]?+m[2]:1,v=+m[3]*12+mo-1;if(min===null||v<min)min=v}
  if(min===null)return 0;const d=new Date();return Math.floor((d.getFullYear()*12+d.getMonth()-min)/12)}
-function applyAnswers(R,ans,extra){
- const ex=expItems(R),novos=[],comps=[];
- const add=(alvo,txt)=>{txt=String(txt||'').replace(/\s+/g,' ').trim();if(!txt)return;if(!/[.!?]$/.test(txt))txt+='.';txt=txt[0].toUpperCase()+txt.slice(1);const it=ex[+alvo||0];if(it){it.b.push(txt);novos.push(txt)}};
- for(const[t,a]of Object.entries(ans||{})){if(a.r==='exp')add(a.alvo,a.txt);else if(a.r==='comp')comps.push(t)}
- (extra||[]).forEach(x=>add(x.alvo,x.txt));
- if(comps.length){let cs=R.secoes.find(s=>s.k==='comp');if(!cs){cs={h:STD.comp,k:'comp',blocks:[]};R.secoes.push(cs)}
-  let kv=cs.blocks.find(b=>b.t==='kv'&&b.a==='Outros conhecimentos');if(!kv){kv={t:'kv',a:'Outros conhecimentos',b:[]};cs.blocks.push(kv)}comps.forEach(c=>kv.b.includes(c)||kv.b.push(c))}
- return novos;
-}
 const ORD={resumo:0,comp:1,exp:2,form:3,cursos:4,idiomas:5,outro:6};
 function tailor(R0,terms,o){
- const R=JSON.parse(JSON.stringify(R0)),novos=applyAnswers(R,o.ans,o.extra),info={renamed:[],moved:0,cut:0,novos};
+ const R=JSON.parse(JSON.stringify(R0)),orig=(R.secoes.find(s=>s.k==='resumo')||{blocks:[]}).blocks.filter(b=>b.t!=='item').map(b=>b.x||'').join(' ').trim();
+ const ed=applyEdits(R,o),info={renamed:[],moved:0,cut:0,novos:ed.novos};
  const bs=s=>{const n=norm(s);return terms.reduce((a,t)=>a+(cnt(n,t.e)?t.imp:0),0)};
  R.secoes.forEach(s=>{const n=STD[s.k];if(n&&norm(n)!==norm(s.h)){info.renamed.push([s.h,n]);s.h=n}});
  R.secoes.sort((a,b)=>ORD[a.k]-ORD[b.k]);
- let rs=R.secoes.find(s=>s.k==='resumo');if(!rs){rs={h:STD.resumo,k:'resumo',blocks:[]};R.secoes.unshift(rs);info.newSum=1}
+ let rs=R.secoes.find(s=>s.k==='resumo');if(!rs){rs={h:STD.resumo,k:'resumo',blocks:[]};R.secoes.unshift(rs)}
  let cs=R.secoes.find(s=>s.k==='comp');if(!cs){cs={h:STD.comp,k:'comp',blocks:[]};R.secoes.splice(1,0,cs)}
  const allN=norm(flat(R)),have=terms.filter(t=>cnt(allN,t.e)>0);
  info.key=have.filter(t=>!t.e.x&&!['form','lang','comp','rel'].includes(t.e.c)).slice(0,10).map(t=>t.e.t);
- const onlyComp=new Set(Object.entries(o.ans||{}).filter(([,a])=>a.r==='comp').map(([t])=>t));
- const top=have.filter(t=>!onlyComp.has(t.e.t)&&!t.e.x&&['fin','fisc','sis','ges','proc'].includes(t.e.c)).slice(0,5).map(t=>lowerFirst(t.e.t,t.e.c));info.top=top.length;
- const orig=rs.blocks.filter(b=>b.t!=='item').map(b=>b.x||'').join(' ').trim(),anos=careerYears(R);
- const fm=orig.match(/\bcom foco em (.+)$/i),tail=fm?'Foco em '+fm[1]:orig;
- const head=(o.cargo||'Profissional')+(anos>=1?` com mais de ${anos} ano${anos>1?'s':''} de experiência`:'')+(top.length?(anos>=1?', ':' ')+'com atuação em '+joinPt(top):'')+'.';
- const auto=head+(tail?' '+tail:'');
- rs.blocks=[{t:'p',x:o.sum??auto}];
+ const sug=humanSum(R,terms,o,orig);
+ rs.blocks=[{t:'p',x:o.sumMode==='orig'&&orig?orig:o.sumMode==='own'&&String(o.sumOwn||'').trim()?o.sumOwn.trim():sug}];
  cs.blocks.forEach(b=>{if(b.t==='kv')b.b=[...b.b].sort((x,y)=>bs(y)-bs(x))});
  if(info.key.length)cs.blocks.unshift({t:'kv',a:'Competências-chave',b:info.key});
- let ei=0,ci=0;
+ let ei=0,ci=0;const rm=o.rm||{};
  R.secoes.forEach(s=>{if(s.k!=='exp'&&s.k!=='cursos')return;
-  s.blocks=s.blocks.filter(b=>{if(b.t!=='item')return true;b.id=s.k==='exp'?ei++:'c'+ci++;return !(s.k==='exp'&&o.excl[b.id])});
+  s.blocks=s.blocks.filter(b=>{if(b.t!=='item')return true;b.id=s.k==='exp'?ei++:'c'+ci++;return !(s.k==='exp'&&(o.excl[b.id]||rm['e:'+b.id]))});
   s.blocks.forEach(b=>{if(b.t!=='item')return;const so=b.b.map((x,j)=>({x,j,v:bs(x)})).sort((a,c)=>c.v-a.v||a.j-c.j);
    if(so.some((q,j)=>q.j!==j))info.moved++;let L=so.map(q=>q.x);if(s.k==='exp'&&b.id>=3&&L.length>o.maxOld){info.cut++;L=L.slice(0,o.maxOld)}b.b=L})});
- return{R,auto,info};
+ return{R,sug,orig,info};
 }
+
 function applyAI(R,ai){
  if(!ai)return R;R=JSON.parse(JSON.stringify(R));
  const rs=R.secoes.find(s=>s.k==='resumo');if(rs&&ai.resumo)rs.blocks=[{t:'p',x:String(ai.resumo)}];
@@ -704,21 +854,22 @@ function buildPrompt(T,terms,job,o,novos){
  const miss=terms.filter(t=>!cnt(norm(flat(T)),t.e)).map(t=>t.e.t);
  const cv={resumo:(T.secoes.find(s=>s.k==='resumo')||{blocks:[]}).blocks.map(b=>b.x).join(' '),competencias:(T.secoes.find(s=>s.k==='comp')||{blocks:[]}).blocks.filter(b=>b.t==='kv').map(b=>({grupo:b.a,itens:b.b})),
   experiencias:expItems(T).map(i=>({id:i.id,titulo:i.f.join(' | '),topicos:i.b}))};
- return `Você é especialista em recrutamento e em sistemas de triagem de currículos (ATS como Gupy, Workday, Kenoby). Reescreva o currículo abaixo para a vaga abaixo${o.cargo?' ('+o.cargo+(o.empresa?' na '+o.empresa:'')+')':''}.
+ return `Você é especialista em recrutamento e em sistemas de triagem de currículos (ATS como Gupy, Workday, Kenoby). Revise o currículo abaixo para a vaga abaixo${o.cargo?' ('+o.cargo+(o.empresa?' na '+o.empresa:'')+')':''}. Ele precisa passar pela triagem automática E agradar a pessoa que lê depois.
 
 REGRAS OBRIGATÓRIAS
 1. Não invente nada: nenhuma empresa, cargo, data, número, ferramenta, certificação ou resultado que não esteja no currículo.
 2. Quando o candidato já faz algo que a vaga descreve com outra palavra, use a palavra exata da vaga (ex.: "recebimentos" vira "contas a receber").
-3. Coloque os termos mais importantes da vaga no resumo e no grupo "Competências-chave", porque o início do currículo pesa mais.
-4. Comece cada tópico com verbo de ação, no mesmo estilo do candidato, com no máximo 2 linhas.
+3. Se dois tópicos dizem quase a mesma coisa, junte em um só, mantendo a palavra-chave da vaga.
+4. Corrija gramática e pontuação e corte palavras sobrando. Cada tópico começa com verbo de ação, no mesmo tempo verbal do candidato, e tem no máximo 2 linhas.
 5. Mantenha todos os números e resultados que já existem; não crie números novos.
 6. Não repita a mesma palavra-chave mais de 3 vezes no currículo inteiro.
 7. Mantenha cada experiência com o mesmo "id"; use a mesma quantidade de tópicos ou menos.
-8. O resumo deve ter de 3 a 4 frases e começar pelo cargo da vaga.
-${novos.length?`9. Estes tópicos foram escritos agora pelo candidato; melhore a redação sem mudar o sentido: ${novos.map(x=>'"'+x+'"').join('; ')}.\n`:''}${novos.length?'10':'9'}. Termos da vaga que o candidato NÃO comprovou: ${miss.length?miss.join('; '):'nenhum'}. Não os coloque. Se achar que o candidato pode ter essa experiência, faça uma pergunta curta em "perguntas".
+8. Escreva um resumo de 3 a 4 frases que comece pelo cargo da vaga, soe humano (nada de lista de palavras) e cite um resultado concreto do currículo.
+9. Em "remover", aponte só o que claramente não faz sentido para esta vaga, com o motivo em uma frase.
+${novos.length?`10. Estes tópicos foram escritos agora pelo candidato; melhore a redação sem mudar o sentido: ${novos.map(x=>'"'+x+'"').join('; ')}.\n`:''}${novos.length?'11':'10'}. Termos da vaga que o candidato NÃO comprovou: ${miss.length?miss.join('; '):'nenhum'}. Não os coloque. Se achar que o candidato pode ter essa experiência, faça uma pergunta curta em "perguntas".
 
 Responda SOMENTE com um JSON válido, sem comentários, nesta estrutura:
-{"resumo":"...","competencias":[{"grupo":"...","itens":["..."]}],"experiencias":[{"id":0,"topicos":["..."]}],"perguntas":["..."]}
+{"resumo":"...","competencias":[{"grupo":"...","itens":["..."]}],"experiencias":[{"id":0,"topicos":["..."]}],"remover":[{"texto":"trecho exato","motivo":"..."}],"perguntas":["..."]}
 
 === VAGA ===
 ${String(job).trim()}
@@ -739,41 +890,43 @@ function auditAI(ai,base){
 
 /* ===== interface ===== */
 if(typeof document!=='undefined'){
- const $=s=>document.querySelector(s),KEY='curriculo-sob-medida-pub-v1';
- let S={base:BASE0,meta:{src:'exemplo'},job:JOB0,cargo:'Analista Financeiro',empresa:'Cotesa',o:{end:false,maxOld:3,excl:{}},sum:null,ai:null,ans:{},extra:[],sample:true};
+ const $=s=>document.querySelector(s),KEY='curriculo-sob-medida-pub-v2';
+ let S={base:BASE0,meta:{src:'exemplo'},job:JOB0,cargo:'Analista Financeiro',empresa:'Cotesa',o:{end:false,maxOld:3,excl:{}},ai:null,ans:{},extra:[],fix:{},rm:{},sumMode:'sug',sumOwn:'',sample:true};
  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.base)S={...S,...s,o:{...S.o,...(s.o||{})}}}catch(e){}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
  let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5200)};
- let cur={},qsig='',rt;const later=()=>{clearTimeout(rt);rt=setTimeout(render,300)};
+ let cur={},qsig='',rt;const later=()=>{clearTimeout(rt);rt=setTimeout(render,350)};
+ const opts=()=>({...S.o,cargo:S.cargo,empresa:S.empresa,ans:S.ans,extra:S.extra,fix:S.fix,rm:S.rm,sumMode:S.sumMode,sumOwn:S.sumOwn});
 
  function render(){
-  const R=parseMarkup(S.base),terms=analyzeJob(S.job),o={...S.o,cargo:S.cargo,empresa:S.empresa,sum:S.sum,ans:S.ans,extra:S.extra};
+  const R=parseMarkup(S.base),terms=analyzeJob(S.job),o=opts();
   const tl=tailor(R,terms,o),T=applyAI(tl.R,S.ai),N=docNodes(T,S.o);
   const before=score(norm(toTxt(docNodes(R,S.o))),terms,secText(R,['resumo','comp'])),after=score(norm(toTxt(N)),terms,secText(T,['resumo','comp']));
-  const missQ=terms.filter(t=>!score(norm(flat(R)),[t]).h);
-  cur={R,T,N,terms,tl};
+  const missQ=terms.filter(t=>!score(norm(flat(R)),[t]).h),FX=fixCards(R,terms,S.job),CT=cutCards(R,terms,S.cargo),ex=expItems(R);
+  cur={R,T,N,terms,tl,style:detectStyle(R),FX,CT};
   $('#sc').textContent=after.s;$('#mbar').style.width=after.s+'%';$('#mbase').style.left=before.s+'%';
-  $('#verd').textContent=!terms.length?'Cole uma vaga para começar':after.s>=85?'Forte: boa chance de aparecer no topo':after.s>=70?'Bom: competitivo na triagem':after.s>=55?'Razoável: responda às perguntas abaixo':'Baixo: a vaga pede coisas que o currículo não mostra';
-  $('#k1').textContent=before.s+'/100';$('#k2').textContent=after.rt?after.rg+' de '+after.rt:'–';$('#k3').textContent=after.h+' de '+after.n;$('#k4').textContent=missQ.length;
-  $('#sampleNote').textContent=S.sample?'Exemplo fictício carregado. Anexe o seu currículo e cole a vaga que quiser.':'';
+  $('#verd').textContent=!terms.length?'Cole uma vaga para começar':after.s>=85?'Forte: boa chance de aparecer no topo':after.s>=70?'Bom: competitivo na triagem':after.s>=55?'Razoável: responda aos ajustes abaixo':'Baixo: a vaga pede coisas que o currículo não mostra';
+  $('#k1').textContent=before.s+'/100';$('#k2').textContent=after.rt?after.rg+' de '+after.rt:'–';$('#k3').textContent=after.h+' de '+after.n;
+  const pend=missQ.filter(t=>!(S.ans[t.e.t]||{}).r).length+FX.filter(f=>!S.fix[f.id]).length+CT.filter(c=>S.rm[c.id]==null).length;$('#k4').textContent=pend;
+  $('#sampleNote').textContent=S.sample?'Exemplo carregado. Anexe o seu currículo e cole a vaga que quiser.':'';
   const m=S.meta||{};$('#fileSt').innerHTML=m.src==='exemplo'?'Usando o currículo de exemplo. Aceita PDF, Word (.docx) ou texto.':`Lido: <b>${esc(m.name||'arquivo')}</b>. <a href="#base">Conferir o que foi lido</a>`;
-  /* diagnóstico */
   const dg=diagnose({R,meta:m,job:S.job,terms,before,after,T,N,o});
   $('#plan').innerHTML=dg.plan.map(([t,h])=>`<li><span>${esc(t)} <a href="${h}">Ir</a></span></li>`).join('');
   const ic={ok:'✓',warn:'!',bad:'✕'};
   $('#stages').innerHTML=dg.st.map(s=>`<div class="stg lv-${s.lv}"><div class="n">Etapa ${s.n}</div><h3>${esc(s.t)}</h3><div class="q">${esc(s.q)}</div><ul>${s.items.map(([l,t])=>`<li><b class="i-${l}">${ic[l]}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('');
   $('#terms').innerHTML=terms.map(t=>`<span class="chip ${after.hit.has(t.e.t)?'y':'n'} ${t.tag==='Obrigatório'?'req':''}">${esc(t.e.t)}<em>${esc(t.tag)}</em></span>`).join('')||'<span class="note">Cole uma vaga.</span>';
-  /* perguntas: só redesenha quando mudam */
-  const ex=expItems(R),sig=missQ.map(t=>t.e.t).join('|')+'#'+ex.map(i=>i.f[0]).join('|');
-  if(sig!==qsig){qsig=sig;drawQs(missQ,ex);drawExtras(ex)}
-  document.querySelectorAll('.qc[data-t]').forEach(el=>{const a=S.ans[el.dataset.t]||{};el.classList.toggle('done',!!a.r&&(a.r!=='exp'||!!(a.txt||'').trim()))});
-  /* novo currículo */
+  const sig=JSON.stringify([missQ.map(t=>t.e.t),ex.map(i=>i.f.join('|')+i.b.length),FX.map(f=>f.id),CT.map(c=>c.id)]);
+  if(sig!==qsig){qsig=sig;drawQs(missQ,R);drawFx(FX);drawCut(CT);drawExtras(ex)}
+  updCards();
+  $('#sumSug').textContent=tl.sug;$('#sumOrig').textContent=tl.orig||'O seu currículo não tem resumo.';
+  document.querySelectorAll('input[name=sm]').forEach(r=>r.checked=r.value===S.sumMode);
+  if(document.activeElement!==$('#sumOwn'))$('#sumOwn').value=S.sumOwn||'';$('#sumOwn').hidden=S.sumMode!=='own';
   $('#cv').innerHTML=toHTML(N,S.ai?[]:tl.info.novos);
-  if(document.activeElement!==$('#sum'))$('#sum').value=(T.secoes.find(s=>s.k==='resumo')||{blocks:[{x:''}]}).blocks[0].x;
   const I=tl.info,adj=[];
-  if(S.cargo)adj.push(`O resumo abre com o cargo da vaga (“${S.cargo}”)${I.top?' e cita '+I.top+' atividades que a vaga pede':''}.`);
+  if(S.sumMode==='sug')adj.push('Resumo novo, escrito para leitura humana, abrindo com o cargo da vaga.');
   if(I.key.length)adj.push(`Linha “Competências-chave” com ${I.key.length} termos escritos como no anúncio.`);
-  if(I.novos.length)adj.push(`${I.novos.length} experiência(s) que você contou entraram nos cargos escolhidos.`);
+  if(I.novos.length)adj.push(`${I.novos.length} tópico(s) novos ou ajustados a partir das suas respostas, revisados e sem repetição.`);
+  const cuts=Object.keys(S.rm).filter(k=>S.rm[k]).length;if(cuts)adj.push(`${cuts} trecho(s) sem ligação com a vaga retirados desta versão.`);
   if(I.moved)adj.push(`Tópicos reordenados em ${I.moved} item(ns): o mais ligado à vaga vem primeiro.`);
   if(I.renamed.length)adj.push('Títulos padronizados: '+I.renamed.map(([a,b])=>`“${a}” → “${b}”`).join(', ')+'.');
   adj.push('Seções na ordem que o ATS espera, em uma coluna, sem tabelas nem imagens.');
@@ -781,49 +934,103 @@ if(typeof document!=='undefined'){
   if(I.cut)adj.push(`Experiências antigas limitadas a ${S.o.maxOld} tópicos.`);
   $('#adj').innerHTML=adj.map(a=>`<li>${esc(a)}</li>`).join('');
   $('#aiNote').innerHTML=S.ai?'<div class="aiflag">Usando a versão polida pela IA.</div>':'';
-  $('#exps').innerHTML=ex.map((x,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${S.o.excl[i]?'':'checked'}> <span>${esc(x.f[0])}${x.f.length>2?' — '+esc(x.f[1]):''}</span></label>`).join('');
+  $('#exps').innerHTML=ex.map((x,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${S.o.excl[i]||S.rm['e:'+i]?'':'checked'}> <span>${esc(x.f[0])}${x.f.length>2?' — '+esc(x.f[1]):''}</span></label>`).join('');
   $('#maxOld').value=S.o.maxOld;$('#maxOldV').textContent=S.o.maxOld;$('#endr').checked=!!S.o.end;
   $('#prompt').value=buildPrompt(tl.R,terms,S.job,o,I.novos);
   if(document.activeElement!==$('#baseTxt'))$('#baseTxt').value=S.base;
   save();
  }
+
+ /* ---- cartões ---- */
  const expOpts=(ex,sel)=>ex.map((x,i)=>`<option value="${i}" ${+sel===i?'selected':''}>${esc(x.f[0])}${x.f.length>2?' — '+esc(x.f[1]):''}</option>`).join('');
- function drawQs(miss,ex){
-  const ord={'Obrigatório':0,'Atribuição':1,'Desejável':2,'Contexto':3};
+ function drawQs(miss,R){
+  const ord={'Obrigatório':0,'Atribuição':1,'Desejável':2,'Contexto':3},ex=expItems(R);
   const list=[...miss].sort((a,b)=>ord[a.tag]-ord[b.tag]||b.imp-a.imp).slice(0,14);
-  $('#qs').innerHTML=list.map((t,k)=>{const a=S.ans[t.e.t]||{},nm='q'+k;
-   return `<div class="qc" data-t="${esc(t.e.t)}"><div><b>${esc(t.e.t)}</b><span class="tg ${t.tag==='Obrigatório'?'req':''}">${esc(t.tag)}</span></div>
+  $('#qs').innerHTML=list.map((t,k)=>{const a=S.ans[t.e.t]||{},nm='q'+k,c=sameCand(R,t),lw=t.e.t.toLowerCase();
+   const pre=c?c.b.replace(/[.\s]+$/,'')+', incluindo '+lowerLead(t.e.t)+'.':'';
+   return `<div class="qc" data-t="${esc(t.e.t)}" data-ref="${c?c.i+':'+c.k:''}" data-pre="${esc(pre)}"><div><b>${esc(t.e.t)}</b><span class="tg ${t.tag==='Obrigatório'?'req':''}">${esc(t.tag)}</span></div>
    ${t.line?`<blockquote>Na vaga: “${esc(t.line.length>170?t.line.slice(0,170)+'…':t.line)}”</blockquote>`:''}
    <div class="opts" role="radiogroup">
     <label><input type="radio" name="${nm}" value="exp" ${a.r==='exp'?'checked':''}> Sim, fiz isso numa experiência</label>
+    ${c?`<label><input type="radio" name="${nm}" value="same" ${a.r==='same'?'checked':''}> Já está no currículo, com outras palavras</label>`:''}
     <label><input type="radio" name="${nm}" value="comp" ${a.r==='comp'?'checked':''}> Conheço, mas não tenho uma frase para contar</label>
     <label><input type="radio" name="${nm}" value="no" ${a.r==='no'?'checked':''}> Não tenho</label></div>
-   <div class="qx" ${a.r==='exp'?'':'hidden'}><select aria-label="Em qual experiência">${expOpts(ex,a.alvo)}</select>
-    <textarea placeholder="Uma frase começando com verbo, com o que e quanto. Use a palavra “${esc(t.e.t.toLowerCase())}”.">${esc(a.txt||'')}</textarea><div class="hint"></div></div></div>`}).join('')||'<p class="note">Nada faltando: o currículo cobre todos os termos da vaga.</p>';
-  hints();
+   <div class="qx b-exp"><select class="alvo" aria-label="Em qual experiência">${expOpts(ex,a.alvo)}</select>
+    <textarea class="tx-exp" placeholder="Conte do seu jeito, em uma frase. Ex.: fazia o ${esc(lw)} da empresa toda semana. O programa arruma a redação.">${esc(a.txt||'')}</textarea><div class="prev"></div></div>
+   ${c?`<div class="qx b-same"><div class="wh">Tópico parecido em <b>${esc(c.cargo)}</b>. Ajuste o texto para deixar claro, usando a palavra da vaga:</div>
+    <textarea class="tx-same">${esc(a.stxt||pre)}</textarea><div class="prev"></div></div>`:''}</div>`}).join('')||'<p class="note">Nada faltando: o currículo cobre todos os termos da vaga.</p>';
  }
- function hints(){document.querySelectorAll('.qc[data-t]').forEach(el=>{const t=el.dataset.t,a=S.ans[t]||{},e=LEX.find(x=>x.t===t),h=el.querySelector('.hint');
-  if(h)h.textContent=a.r==='exp'&&a.txt&&e&&!cnt(norm(a.txt),e)?`Dica: use a palavra da vaga, “${t.toLowerCase()}”, para o sistema reconhecer.`:''})}
- function drawExtras(ex){$('#extras').innerHTML=S.extra.map((x,i)=>`<div class="qx" data-x="${i}" style="margin-bottom:10px"><select aria-label="Em qual experiência">${expOpts(ex,x.alvo)}</select>
-  <textarea placeholder="Ex.: Elaborar a projeção de fluxo de caixa semanal para a diretoria.">${esc(x.txt||'')}</textarea><button data-del="${i}">Remover</button></div>`).join('')}
- $('#qs').addEventListener('change',e=>{const c=e.target.closest('.qc');if(!c)return;const t=c.dataset.t,a=S.ans[t]=S.ans[t]||{};
-  if(e.target.type==='radio'){a.r=e.target.value;c.querySelector('.qx').hidden=a.r!=='exp';if(a.alvo==null)a.alvo=0}else if(e.target.tagName==='SELECT')a.alvo=+e.target.value;S.ai=null;hints();render()});
- $('#qs').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const t=e.target.closest('.qc').dataset.t;(S.ans[t]=S.ans[t]||{r:'exp',alvo:0}).txt=e.target.value;S.ai=null;hints();later()});
- $('#extras').addEventListener('input',e=>{const d=e.target.closest('[data-x]');if(!d)return;const x=S.extra[+d.dataset.x];if(e.target.tagName==='SELECT')x.alvo=+e.target.value;else x.txt=e.target.value;S.ai=null;later()});
- $('#extras').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const d=e.target.closest('[data-x]');S.extra[+d.dataset.x].alvo=+e.target.value;render()}});
- $('#extras').addEventListener('click',e=>{const i=e.target.dataset&&e.target.dataset.del;if(i==null)return;S.extra.splice(+i,1);drawExtras(expItems(parseMarkup(S.base)));render()});
- $('#addExtra').onclick=()=>{S.extra.push({alvo:0,txt:''});drawExtras(expItems(parseMarkup(S.base)));const t=document.querySelectorAll('#extras textarea');t[t.length-1].focus()};
- $('#commit').onclick=()=>{const R=parseMarkup(S.base),n=applyAnswers(R,S.ans,S.extra);const kept={};for(const[t,a]of Object.entries(S.ans))if(a.r==='no')kept[t]=a;
-  S.base=toMarkup(R);S.ans=kept;S.extra=[];qsig='';render();$('#commitMsg').textContent=n.length||Object.keys(S.ans).length?`Guardado: ${n.length} frase(s) no currículo base.`:'Guardado.'};
+ function drawFx(F){
+  $('#fx').innerHTML=F.map(f=>{const s=S.fix[f.id]||{};
+   return `<div class="qc" data-f="${esc(f.id)}"><b>${esc(f.t)}</b>${f.where?`<div class="wh">Em ${esc(f.where)}</div>`:''}<div class="note">${esc(f.d)}</div>
+    <div class="qx">${f.k==='text'?`<textarea class="fv">${esc(s.v??f.v??'')}</textarea>`:`<input type="text" class="fv" placeholder="${esc(f.ph||'')}" value="${esc(s.v??f.v??'')}">`}${f.k==='text'?'<div class="prev"></div>':''}</div>
+    <div class="row"><button class="fskip">Isso não é um problema</button></div></div>`}).join('')||'<p class="note">Nada importante faltando.</p>';
+ }
+ function drawCut(C){
+  $('#cut').innerHTML=C.map(c=>`<div class="qc" data-c="${esc(c.id)}"><div class="wh">${esc(c.where)}</div><div class="tx">${esc(c.txt)}</div>
+   <div class="why"><b>Por quê:</b> ${esc(c.why)}</div>
+   <div class="opts"><label><input type="radio" name="c-${esc(c.id)}" value="1" ${S.rm[c.id]===true?'checked':''}> Tirar desta versão</label>
+   <label><input type="radio" name="c-${esc(c.id)}" value="0" ${S.rm[c.id]===false?'checked':''}> Manter</label></div></div>`).join('')||'<p class="note">Nada sobrando: tudo tem alguma ligação com a vaga.</p>';
+ }
+ function drawExtras(ex){$('#extras').innerHTML=S.extra.map((x,i)=>`<div class="qx" data-x="${i}" style="margin-bottom:12px"><select class="alvo" aria-label="Em qual experiência">${expOpts(ex,x.alvo)}</select>
+  <textarea class="tx-x" placeholder="Conte do seu jeito. Ex.: montava a projeção de caixa da semana para a diretoria.">${esc(x.txt||'')}</textarea><div class="prev"></div><div class="row"><button data-del="${i}">Remover</button></div></div>`).join('')}
+ function previewExp(el,txt,join,term){
+  const p=polish(txt,cur.style),box=el.querySelector('.prev');if(!box)return;if(!p){box.innerHTML='';box.hidden=true;return}box.hidden=false;
+  const sim=similar(cur.R,p,.5),e=term&&LEX.find(x=>x.t===term),miss=e&&!cnt(norm(p),e);
+  let h='';
+  const j=joinMode(sim,join),nm='j'+Math.random().toString(36).slice(2,7);
+  if(sim){h+=`<div class="q2">Parecido com um tópico que já está em <b>${esc(sim.cargo)}</b>: “${esc(sim.b)}”</div><div class="opts">
+   <label><input type="radio" class="jm" name="${nm}" value="join" ${j==='join'?'checked':''}> Juntar os dois num tópico só</label>
+   <label><input type="radio" class="jm" name="${nm}" value="skip" ${j==='skip'?'checked':''}> O currículo já diz isso; não acrescentar</label>
+   <label><input type="radio" class="jm" name="${nm}" value="sep" ${j==='sep'?'checked':''}> Manter como tópico separado</label></div>`}
+  const out=j==='join'?merge(sim.b,p):j==='skip'?'':p;
+  h+=out?`<div><b>Como vai ficar:</b> ${esc(out)}</div>`:'<div><b>Nada muda:</b> o tópico atual continua como está.</div>';
+  if(words(out)>45)h+=`<div class="hint">Ficou longo (${words(out)} palavras). Corte o que não for essencial${sim?' ou mantenha separado':''}.</div>`;
+  if(miss)h+=`<div class="hint">Use a palavra da vaga, “${esc(term.toLowerCase())}”, para o sistema reconhecer.</div>`;
+  box.innerHTML=h;
+ }
+ function updCards(){
+  document.querySelectorAll('#qs .qc').forEach(el=>{const t=el.dataset.t,a=S.ans[t]||{};
+   const be=el.querySelector('.b-exp'),bs=el.querySelector('.b-same');be.hidden=a.r!=='exp';if(bs)bs.hidden=a.r!=='same';
+   if(a.r==='exp')previewExp(be,a.txt,a.join,t);
+   if(a.r==='same'&&bs){const p=polish(a.stxt??el.dataset.pre,cur.style),e=LEX.find(x=>x.t===t);bs.querySelector('.prev').innerHTML=`<div><b>Como vai ficar:</b> ${esc(p)}</div>`+(e&&!cnt(norm(p),e)?`<div class="hint">Inclua a palavra “${esc(t.toLowerCase())}”.</div>`:'')}
+   el.classList.toggle('done',a.r==='no'||a.r==='comp'||(a.r==='exp'&&!!String(a.txt||'').trim())||a.r==='same')});
+  document.querySelectorAll('#fx .qc').forEach(el=>{const s=S.fix[el.dataset.f]||{},f=cur.FX.find(x=>x.id===el.dataset.f);el.classList.toggle('skip',!!s.skip);el.classList.toggle('done',!s.skip&&!!String(s.v||'').trim()&&(!f||f.k!=='text'||norm(s.v)!==norm(f.v)));
+   el.querySelector('.fskip').textContent=s.skip?'Desfazer: é um problema':'Isso não é um problema';el.querySelector('.qx').hidden=!!s.skip;
+   const pv=el.querySelector('.prev');if(pv){const v=s.v??(f&&f.v)??'';pv.innerHTML=f&&norm(v)!==norm(f.v)?`<div><b>Como vai ficar:</b> ${esc(polish(v,cur.style))}</div>`:''}});
+  document.querySelectorAll('#cut .qc').forEach(el=>{el.classList.toggle('cutd',S.rm[el.dataset.c]===true);el.classList.toggle('done',S.rm[el.dataset.c]===false)});
+  document.querySelectorAll('#extras [data-x]').forEach(el=>{const x=S.extra[+el.dataset.x];if(x)previewExp(el,x.txt,x.join)});
+ }
+ const cp=$('#complete');
+ cp.addEventListener('change',e=>{const g=e.target;
+  const q=g.closest('#qs .qc');if(q){const t=q.dataset.t,a=S.ans[t]=S.ans[t]||{};
+   if(g.classList.contains('jm'))a.join=g.value;
+   else if(g.type==='radio'){a.r=g.value;if(a.r==='same'){a.ref=q.dataset.ref;if(a.stxt==null)a.stxt=q.dataset.pre}if(a.alvo==null)a.alvo=0}
+   else if(g.classList.contains('alvo'))a.alvo=+g.value;S.ai=null;updCards();return render()}
+  const c=g.closest('#cut .qc');if(c&&g.type==='radio'){S.rm[c.dataset.c]=g.value==='1';S.ai=null;updCards();return render()}
+  const x=g.closest('#extras [data-x]');if(x){const it=S.extra[+x.dataset.x];if(g.classList.contains('alvo'))it.alvo=+g.value;if(g.classList.contains('jm'))it.join=g.value;updCards();return render()}
+  if(g.name==='sm'){S.sumMode=g.value;render()}});
+ cp.addEventListener('input',e=>{const g=e.target;
+  const q=g.closest('#qs .qc');if(q){const a=S.ans[q.dataset.t]=S.ans[q.dataset.t]||{r:'exp',alvo:0};if(g.classList.contains('tx-exp'))a.txt=g.value;else if(g.classList.contains('tx-same'))a.stxt=g.value;S.ai=null;updCards();return later()}
+  const f=g.closest('#fx .qc');if(f&&g.classList.contains('fv')){S.fix[f.dataset.f]={v:g.value};S.ai=null;updCards();return later()}
+  const x=g.closest('#extras [data-x]');if(x&&g.classList.contains('tx-x')){S.extra[+x.dataset.x].txt=g.value;S.ai=null;updCards();return later()}
+  if(g.id==='sumOwn'){S.sumOwn=g.value;later()}});
+ cp.addEventListener('click',e=>{const g=e.target;
+  if(g.classList.contains('fskip')){const id=g.closest('.qc').dataset.f,s=S.fix[id]||{};S.fix[id]=s.skip?{}:{skip:true};updCards();return render()}
+  if(g.dataset&&g.dataset.del!=null){S.extra.splice(+g.dataset.del,1);drawExtras(expItems(cur.R));render()}});
+ $('#addExtra').onclick=()=>{S.extra.push({alvo:0,txt:''});drawExtras(expItems(cur.R));const t=document.querySelectorAll('#extras textarea');t[t.length-1].focus()};
+ $('#commit').onclick=()=>{const R=parseMarkup(S.base),r=applyEdits(R,{ans:S.ans,extra:S.extra,fix:S.fix,cut:false});
+  S.base=toMarkup(R);const keepA={},keepF={};for(const[t,a]of Object.entries(S.ans))if(a.r==='no')keepA[t]=a;for(const[k,v]of Object.entries(S.fix))if(v.skip)keepF[k]=v;
+  S.ans=keepA;S.extra=[];S.fix=keepF;S.rm={};qsig='';render();$('#commitMsg').textContent=`Guardado no currículo base (${r.novos.length} tópico(s) novos ou ajustados). Os cortes valem por vaga, por isso foram zerados.`};
 
+ /* ---- arquivos ---- */
+ let DLP=null;try{if(window.claude&&typeof window.claude.use==='function')DLP=window.claude.use('downloads').catch(()=>null)}catch(e){}
  async function dl(name,blob){
   if(DLP){const d=await DLP;if(d){try{await d.save({filename:name,data:blob});toast('Salvo: '+name)}catch(e){toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível salvar aqui. Use “Copiar texto”.')}return}}
   try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Gerado: '+name)}catch(e){toast('O download foi bloqueado. Use “Copiar texto”.')}}
- let DLP=null;try{if(window.claude&&typeof window.claude.use==='function')DLP=window.claude.use('downloads').catch(()=>null)}catch(e){}
  async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado.')}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Copiado.')}catch(_){toast('Não consegui copiar.')}x.remove()}}
  const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
  const fname=ext=>(slug(cur.R.nome)||'Curriculo')+'_Curriculo'+(S.empresa?'_'+slug(S.empresa):'')+'.'+ext;
-
  async function readFile(f){
   $('#busy').style.display='grid';
   try{const buf=await f.arrayBuffer();let r;
@@ -832,7 +1039,7 @@ if(typeof document!=='undefined'){
    else if(/\.txt$/i.test(f.name)||f.type.startsWith('text/'))r={lines:new TextDecoder().decode(buf).split(/\r?\n/).map(s=>({s})),meta:{src:'txt',chars:buf.byteLength}};
    else throw new Error('Formato não suportado. Use PDF, Word (.docx) ou .txt. Se for .doc antigo, salve como .docx.');
    const R=fromLines(r.lines);r.meta.name=f.name;
-   S.base=toMarkup(R);S.meta=r.meta;S.ans={};S.extra=[];S.sum=null;S.ai=null;S.o.excl={};S.sample=false;qsig='';render();
+   Object.assign(S,{base:toMarkup(R),meta:r.meta,ans:{},extra:[],fix:{},rm:{},ai:null,sumMode:'sug',sumOwn:'',sample:false});S.o.excl={};qsig='';render();
    toast(`Currículo lido: ${expItems(R).length} experiências, ${R.secoes.length} seções. Confira em “Currículo lido”.`);
   }catch(e){toast('Não consegui ler: '+e.message)}finally{$('#busy').style.display='none';$('#file').value=''}
  }
@@ -842,28 +1049,30 @@ if(typeof document!=='undefined'){
  dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
 
  $('#cargo').value=S.cargo;$('#empresa').value=S.empresa;$('#job').value=S.job;
- $('#go').onclick=()=>{S.job=$('#job').value;S.cargo=$('#cargo').value.trim();S.empresa=$('#empresa').value.trim();S.sum=null;S.ai=null;S.sample=false;qsig='';render();location.hash='diagnostico'};
+ $('#go').onclick=()=>{S.job=$('#job').value;S.cargo=$('#cargo').value.trim();S.empresa=$('#empresa').value.trim();S.ai=null;S.rm={};S.sample=false;qsig='';render();location.hash='diagnostico'};
  $('#clr').onclick=()=>{$('#job').value='';$('#cargo').value='';$('#empresa').value='';$('#job').focus()};
- $('#sum').oninput=e=>{S.sum=e.target.value;if(S.ai)S.ai={...S.ai,resumo:e.target.value};later()};
- $('#regen').onclick=()=>{S.sum=null;if(S.ai)S.ai={...S.ai,resumo:null};$('#sum').value='';render()};
- $('#exps').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;if(e.target.checked)delete S.o.excl[i];else S.o.excl[i]=1;render()};
+ $('#exps').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;if(e.target.checked){delete S.o.excl[i];delete S.rm['e:'+i]}else S.o.excl[i]=1;render()};
  $('#maxOld').oninput=e=>{S.o.maxOld=+e.target.value;render()};
  $('#endr').onchange=e=>{S.o.end=e.target.checked;render()};
- $('#xPdf').onclick=async()=>{try{const b=await makePdf(cur.N);dl(fname('pdf'),b)}catch(e){toast('PDF precisa de internet na primeira vez ('+e.message+'). Use Word ou Copiar texto.')}};
+ $('#xPdf').onclick=async()=>{try{const b=await makePdf(cur.N);dl(fname('pdf'),b)}catch(e){toast('O PDF precisa de internet na primeira vez ('+e.message+'). Use Word ou Copiar texto.')}};
  $('#xDocx').onclick=()=>dl(fname('docx'),docx(cur.N));
  $('#xTxt').onclick=()=>dl(fname('txt'),new Blob([toTxt(cur.N)],{type:'text/plain;charset=utf-8'}));
  $('#xCopy').onclick=()=>copy(toTxt(cur.N));
  $('#cpPrompt').onclick=()=>copy($('#prompt').value);
- $('#aiApply').onclick=()=>{try{const j=parseAI($('#aiIn').value),w=auditAI(j,S.base);S.ai=j;S.sum=null;render();const q=(j.perguntas||[]).filter(Boolean);
-   $('#aiRes').innerHTML=(w.length?`<div class="warn"><b>Confira antes de enviar</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<div class="good"><b>Nenhum número ou termo inventado.</b></div>')+(q.length?`<div class="good"><b>Perguntas da IA para você</b><ul>${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');location.hash='novo'}
+ $('#aiApply').onclick=()=>{try{const j=parseAI($('#aiIn').value),w=auditAI(j,S.base);S.ai=j;render();const q=(j.perguntas||[]).filter(Boolean);
+   const ex=expItems(cur.R),rmv=(j.remover||[]).map(r=>{let id=null;ex.forEach((it,i)=>it.b.forEach((b,k)=>{if(!id&&r.texto&&(norm(b).includes(norm(r.texto).trim())||norm(r.texto).includes(norm(b).trim())))id=`b:${i}:${k}`}));return{...r,id}});
+   $('#aiRes').innerHTML=(w.length?`<div class="warn"><b>Confira antes de enviar</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<div class="good"><b>Nenhum número ou termo inventado.</b></div>')+
+    (rmv.length?`<div class="good"><b>A IA sugere tirar</b><ul>${rmv.map(r=>`<li>“${esc(r.texto)}”: ${esc(r.motivo||'')} ${r.id?`<button data-rm="${esc(r.id)}">Tirar</button>`:''}</li>`).join('')}</ul></div>`:'')+
+    (q.length?`<div class="good"><b>Perguntas da IA para você</b><ul>${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')}
   catch(e){$('#aiRes').innerHTML=`<div class="warn">${esc(e.message)}</div>`}};
- $('#aiDrop').onclick=()=>{S.ai=null;S.sum=null;$('#aiRes').innerHTML='';render()};
+ $('#aiRes').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.rm;if(!id)return;S.rm[id]=true;e.target.disabled=true;e.target.textContent='Retirado';qsig='';render()});
+ $('#aiDrop').onclick=()=>{S.ai=null;$('#aiRes').innerHTML='';render()};
  $('#baseTxt').oninput=e=>{S.base=e.target.value;S.ai=null;later()};
  $('#bExp').onclick=()=>dl('curriculo_base.txt',new Blob([S.base],{type:'text/plain;charset=utf-8'}));
- $('#bReset').onclick=()=>{S.base=BASE0;S.meta={src:'exemplo'};S.ans={};S.extra=[];S.sum=null;S.ai=null;qsig='';render()};
+ $('#bReset').onclick=()=>{Object.assign(S,{base:BASE0,meta:{src:'exemplo'},ans:{},extra:[],fix:{},rm:{},ai:null,sumMode:'sug',sumOwn:''});qsig='';render()};
  render();
 }
-if(typeof module!=='undefined')module.exports={analyzeJob,parseMarkup,toMarkup,fromLines,tailor,applyAI,score,docNodes,toTxt,docXml,diagnose,buildPrompt,auditAI,norm,flat,secText,expItems,careerYears,isDateLine,isHeader,splitHead,BASE0,JOB0};
+if(typeof module!=='undefined')module.exports={analyzeJob,parseMarkup,toMarkup,fromLines,tailor,applyAI,applyEdits,score,docNodes,toTxt,docXml,diagnose,buildPrompt,auditAI,norm,flat,secText,expItems,careerYears,polish,similar,merge,sameCand,joinMode,fixCards,cutCards,humanSum,detectStyle,BASE0,JOB0};
 }
 </script>
 </body>

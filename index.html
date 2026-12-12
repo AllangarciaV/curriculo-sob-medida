@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currículo sob medida</title>
+<meta name="claude:search" content="Ferramenta que adapta um currículo a uma vaga de emprego no estilo dos sistemas de triagem (ATS). Você anexa o currículo em PDF ou Word, cola a vaga e recebe um diagnóstico por etapa da triagem, perguntas sobre o que falta e um novo currículo em PDF ou Word. Parecido com verificadores de currículo como Jobscan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#10201c,#e6eeea);--mut:light-dark(#4b5d58,#9fb1ab);--band:light-dark(#00463c,#00332c);--lime:#e6f5c8;--coral:#ff6f59;--line:light-dark(#d9e2de,#26332f);--soft:light-dark(#f2f6f3,#151f1c);--ok:light-dark(#0b6b4f,#9fe0b8);--bad:light-dark(#c43d29,#ff8f7d);--warn:light-dark(#9a6200,#f2c06b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}h3{font-size:17px;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+textarea,input[type=text],select{font:16px/1.45 Inter,sans-serif;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+select{min-height:44px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 24px}.note{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html{scroll-padding-top:72px}pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:#fff}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding-top:36px;padding-bottom:40px}
+.band h1{font-size:clamp(32px,5vw,48px)}
+.band p{color:#cfe3dc;margin:10px 0 20px;max-width:60ch}
+.band label{font-size:14px;color:#cfe3dc;display:block;margin-bottom:4px}
+.band textarea,.band input[type=text]{background:#00352d;color:#fff;border-color:#2f6d61}
+.band textarea{min-height:220px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.band button{background:var(--lime);color:#00463c;border-color:var(--lime)}
+.band button.gh{background:transparent;color:#fff;border-color:#4d8a7e}
+.drop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px dashed #4d8a7e;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.drop.on{background:#00352d;border-color:var(--lime)}
+.drop .st{flex:1 1 220px;font-size:15px;color:#e6f5c8}
+.drop .st a{color:#fff}
+.score{align-self:start;background:#00352d;border-radius:14px;padding:28px}
+.big{font:700 clamp(72px,12vw,120px)/1 "Inter Tight",sans-serif;color:var(--lime)}.big small{font-size:28px;color:#9cc7bb}
+.verd{font-weight:600;font-size:19px;margin:6px 0 18px}
+.meter{height:12px;border-radius:6px;background:#0d5a4d;position:relative;margin:6px 0 18px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--lime)}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;border-radius:2px}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border-top:1px solid #2f6d61;padding-top:16px}
+.kpis div{font-size:14px;color:#cfe3dc}.kpis strong{display:block;font:700 28px "Inter Tight",sans-serif;color:#fff}
+.sample{font-size:13px;color:#9cc7bb;margin-top:8px}
+@media(max-width:860px){.band .wrap{grid-template-columns:minmax(0,1fr)}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1>Currículo sob medida</h1>
+   <p>Anexe o seu currículo e cole a vaga. O programa lê como um sistema de triagem, diz o que falta, pergunta o que você tem além do que está escrito e gera um novo PDF.</p>
+   <div class="drop" id="drop">
+    <label class="btn" style="background:var(--lime);color:#00463c;border-color:var(--lime);margin:0">Anexar currículo<input type="file" id="file" accept=".pdf,.docx,.txt" hidden></label>
+    <div class="st" id="fileSt"></div>
+   </div>
+   <div class="two">
+    <div><label for="cargo">Cargo da vaga</label><input type="text" id="cargo"></div>
+    <div><label for="empresa">Empresa</label><input type="text" id="empresa"></div>
+   </div>
+   <label for="job">Descrição completa da vaga</label>
+   <textarea id="job" spellcheck="false"></textarea>
+   <div class="row" style="margin-top:12px"><button id="go">Analisar</button><button id="clr" class="gh">Limpar vaga</button></div>
+   <div class="sample" id="sampleNote"></div>
+  </div>
+  <div class="score" aria-live="polite">
+   <div style="color:#cfe3dc;font-size:15px">Aderência estimada do novo currículo</div>
+   <div class="big"><span id="sc">0</span><small>/100</small></div>
+   <div class="verd" id="verd"></div>
+   <div class="meter"><i id="mbar"></i><b id="mbase" title="Currículo original"></b></div>
+   <div class="kpis">
+    <div><strong id="k1">–</strong>Currículo original</div>
+    <div><strong id="k2">–</strong>Requisitos obrigatórios</div>
+    <div><strong id="k3">–</strong>Termos da vaga cobertos</div>
+    <div><strong id="k4">–</strong>Perguntas para você</div>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="nav"><div class="wrap">
+ <a href="#diagnostico">1. Diagnóstico</a><a href="#complete">2. Complete o que falta</a><a href="#novo">3. Novo currículo</a><a href="#ia">Polimento com IA grátis</a><a href="#base">Currículo lido</a>
+</div></nav>
+
+<style>
+.plan{counter-reset:p;list-style:none;padding:0;margin:0 0 32px;display:grid;gap:10px}
+.plan li{counter-increment:p;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:10px;background:var(--soft)}
+.plan li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--band);color:#fff;font-weight:700}
+.plan a{color:inherit;font-weight:600}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.stg{border:1px solid var(--line);border-radius:12px;padding:18px;border-top:6px solid var(--ok)}
+.stg.lv-warn{border-top-color:#e0a030}.stg.lv-bad{border-top-color:var(--coral)}
+[hidden]{display:none!important}
+.stg .n{font-size:13px;color:var(--mut);font-weight:600}
+.stg h3{margin:2px 0 4px}.stg .q{font-size:14px;color:var(--mut);margin-bottom:10px}
+.stg ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.stg li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px}
+.i-ok{color:var(--ok)}.i-warn{color:var(--warn)}.i-bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line)}
+.chip.y{background:light-dark(#e6f5c8,#1d3a22);border-color:transparent}.chip.n{background:light-dark(#ffe3dd,#3d1d18);border-color:transparent}
+.chip em{font-style:normal;font-size:12px;color:var(--mut)}.chip.req{font-weight:600}
+</style>
+<section id="diagnostico"><div class="wrap">
+ <h2>Diagnóstico: até o seu currículo ser visto</h2>
+ <p class="lead">Um currículo passa por quatro etapas antes de alguém conversar com você. Abaixo, o que fazer primeiro e como o seu se sai em cada etapa.</p>
+ <h3 style="margin-bottom:12px">O que fazer, em ordem de importância</h3>
+ <ol class="plan" id="plan"></ol>
+ <div class="stages" id="stages"></div>
+ <h3 style="margin-top:36px">Palavras que a triagem vai procurar</h3>
+ <p class="note">Peso maior para requisitos obrigatórios, depois atribuições e por último desejáveis. Sinônimos contam: “recebimentos” cobre “contas a receber”.</p>
+ <div class="chips" id="terms"></div>
+</div></section>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.qc{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
+.qc.done{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.qc .tg{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);margin-left:6px;vertical-align:2px}
+.qc .tg.req{background:light-dark(#ffe3dd,#3d1d18)}
+.qc blockquote{margin:0;font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px}
+.opts{display:grid;gap:4px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:36px;font-size:15px;cursor:pointer}
+.opts input{width:20px;height:20px;flex:none}
+.qx{display:grid;gap:8px}.qx textarea{min-height:84px;font-size:15px}
+.hint{font-size:13px;color:var(--warn)}
+</style>
+<section id="complete"><div class="wrap">
+ <h2>Complete o que falta</h2>
+ <p class="lead">A vaga pede estes itens e o seu currículo não mostra. Se você fez algo parecido, conte em uma frase, começando com um verbo. A frase entra na experiência que você escolher, já no novo currículo. Se não fez, marque “não tenho”: o programa nunca inventa.</p>
+ <div class="qs" id="qs"></div>
+ <div class="qc" style="margin-top:16px" id="extraBox">
+  <h3>Mais alguma experiência útil para esta vaga?</h3>
+  <p class="note" style="margin:0">Algo que você fez e não está no currículo: um projeto, uma tarefa, uma ferramenta.</p>
+  <div id="extras"></div>
+  <div class="row"><button id="addExtra">Adicionar experiência</button><button class="pri" id="commit">Guardar tudo no meu currículo base</button></div>
+  <p class="note" id="commitMsg" style="margin:0">As respostas já entram no novo currículo. “Guardar” grava de vez no currículo base, para usar nas próximas vagas.</p>
+ </div>
+</div></section>
+
+<style>
+.cvgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.ctl{display:grid;gap:18px}
+.ctl>div>label,.lbl{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.ctl textarea{min-height:170px;font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:4px 0;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.adj{margin:0;padding-left:20px;font-size:15px;display:grid;gap:6px}
+.paper{background:#fff;color:#111;font:13px/1.42 Arial,Helvetica,sans-serif;padding:44px 48px;border-radius:6px;box-shadow:0 2px 18px rgba(0,0,0,.14);max-width:820px}
+.paper .nm{font-size:22px;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.02em}
+.paper .ct{text-align:center;font-size:12px;color:#333}
+.paper .h{font-weight:700;text-transform:uppercase;border-bottom:1px solid #111;margin:16px 0 6px;font-size:13px}
+.paper .rl{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:8px;flex-wrap:wrap}
+.paper .rl span{font-weight:400;font-style:italic}
+.paper .li{padding-left:14px;text-indent:-10px}.paper .li.nw{background:#f3fadf}
+.paper p{margin:0 0 4px}
+.aiflag{background:var(--lime);color:#00463c;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600}
+@media(max-width:900px){.cvgrid{grid-template-columns:minmax(0,1fr)}.paper{padding:24px 18px}}
+</style>
+<section id="novo"><div class="wrap">
+ <h2>Seu novo currículo</h2>
+ <p class="lead">Mantém o seu conteúdo e ajusta a linguagem para a triagem. As frases que você escreveu aparecem em destaque verde na prévia (o destaque não vai para o arquivo).</p>
+ <div class="cvgrid">
+  <div class="ctl">
+   <div><span class="lbl">Exportar</span>
+    <div class="row"><button class="pri" id="xPdf">Baixar PDF</button><button id="xDocx">Word (.docx)</button><button id="xTxt">Texto</button><button id="xCopy">Copiar texto</button></div>
+    <p class="note" id="xNote" style="margin:6px 0 0">Para colar nos campos da Gupy, use “Copiar texto”.</p></div>
+   <div><span class="lbl">Ajustes de linguagem aplicados</span><ul class="adj" id="adj"></ul></div>
+   <div id="aiNote"></div>
+   <div><label for="sum">Resumo profissional</label><textarea id="sum"></textarea>
+    <div class="row" style="margin-top:8px"><button id="regen">Gerar de novo</button></div></div>
+   <div><span class="lbl">Experiências incluídas</span><div id="exps"></div></div>
+   <div><label for="maxOld">Tópicos nas experiências mais antigas: <span id="maxOldV"></span></label>
+    <input type="range" id="maxOld" min="1" max="8" step="1" style="width:100%;height:44px"></div>
+   <label class="chk"><input type="checkbox" id="endr"> Mostrar endereço completo (o comum hoje é só cidade e estado)</label>
+  </div>
+  <div class="paper" id="cv"></div>
+ </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.steps textarea{min-height:240px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;margin-right:8px}
+.warn{background:light-dark(#ffe3dd,#3d1d18);border-radius:8px;padding:12px 14px;font-size:15px;margin-top:12px}
+.good{background:light-dark(#e6f5c8,#1d3a22);border-radius:8px;padding:12px 14px;font-size:15px;margin-top:12px}
+.warn ul,.good ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ia"><div class="wrap">
+ <h2>Polimento opcional com IA grátis</h2>
+ <p class="lead">Para deixar a redação mais natural: o programa monta um pedido com a vaga, o novo currículo e as regras da triagem. Cole numa IA gratuita (o Claude no plano free, por exemplo), traga a resposta de volta e o programa confere se a IA inventou números ou termos.</p>
+ <div class="steps">
+  <div><h3><span class="num">1</span>Copie o pedido</h3>
+   <textarea id="prompt" readonly style="margin-top:12px"></textarea>
+   <div class="row" style="margin-top:10px"><button class="pri" id="cpPrompt">Copiar pedido</button></div></div>
+  <div><h3><span class="num">2</span>Cole a resposta da IA</h3>
+   <textarea id="aiIn" style="margin-top:12px" placeholder="Cole aqui o JSON que a IA devolveu"></textarea>
+   <div class="row" style="margin-top:10px"><button class="pri" id="aiApply">Aplicar no currículo</button><button id="aiDrop">Descartar versão da IA</button></div>
+   <div id="aiRes"></div></div>
+ </div>
+</div></section>
+
+<style>
+#baseTxt{min-height:420px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.fmt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px;margin:0 0 16px}
+.fmt code{font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#10201c;color:#fff;padding:12px 18px;border-radius:10px;max-width:min(560px,92vw);font-size:15px;display:none;z-index:9}
+#busy{display:none;position:fixed;inset:0;background:rgba(0,30,25,.5);z-index:8;place-items:center;color:#fff;font-weight:600;font-size:18px}
+@media print{body *{visibility:hidden}#cv,#cv *{visibility:visible}#cv{position:absolute;left:0;top:0;box-shadow:none;padding:0}}
+</style>
+<section id="base"><div class="wrap">
+ <h2>Currículo lido</h2>
+ <p class="lead">É assim que o programa entendeu o seu currículo. Confira e corrija aqui: as mudanças valem para tudo acima. Fica salvo neste navegador.</p>
+ <div class="fmt">
+  <code>== Título</code><span>começa uma seção (Experiência profissional, Formação acadêmica…)</span>
+  <code>* A | B | C | data</code><span>um cargo ou curso: cargo | empresa | cidade | período (o último campo é sempre o período)</span>
+  <code>- texto</code><span>um tópico do item acima</span>
+  <code>Grupo: a, b, c</code><span>uma linha de competências</span>
+ </div>
+ <textarea id="baseTxt" spellcheck="false"></textarea>
+ <div class="row" style="margin-top:12px"><button id="bExp">Exportar cópia (.txt)</button><button id="bReset">Voltar ao exemplo</button></div>
+</div></section>
+<div id="toast" role="status"></div><div id="busy">Lendo o currículo…</div>
+
+<script>
+{
+const CDN={pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',jspdf:'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'};
+
+const BASE0=`NOME: Mariana Exemplo Souza
+TELEFONE: (11) 9 0000-0000
+EMAIL: mariana.exemplo@email.com
+CIDADE: São Paulo – SP
+LINKEDIN: linkedin.com/in/mariana-exemplo
+
+== Objetivo
+Analista Financeira com foco em rotinas de tesouraria, conciliação bancária e melhoria de processos.
+
+== Competências
+Ferramentas: Excel (Avançado), Power BI, SAP
+Finanças: Fluxo de Caixa, Conciliação Bancária, Contas a Pagar, Orçamento
+
+== Experiência profissional
+* Assistente Financeira | Empresa Fictícia Ltda. | São Paulo – SP | Março/2022 – Atual
+- Controlar o fluxo de caixa diário de uma operação com cerca de 150 fornecedores.
+- Realizar conciliação bancária e lançamentos no ERP SAP.
+- Elaborar relatórios mensais de contas a pagar para a gerência.
+* Auxiliar Administrativa | Comércio Exemplo S.A. | São Paulo – SP | Janeiro/2020 – Fevereiro/2022
+- Emitir boletos e acompanhar a cobrança de clientes.
+- Organizar notas fiscais e documentos da área financeira.
+
+== Formação acadêmica
+* Bacharelado em Administração | Universidade Exemplo | São Paulo – SP | Conclusão: Dezembro/2023
+
+== Idiomas
+Inglês: intermediário.
+`;
+
+const JOB0=`Sobre a vaga
+A Cotesa tem como propósito ser a melhor parceira do setor elétrico brasileiro.
+Tem como diretriz de atuação a máxima eficiência, aliada à responsabilidade socioambiental e à segurança de suas equipes.
+
+Responsabilidades e atribuições
+Responder pelos processos de pagamento, verificando se atendem as exigências estabelecidas, por meio da verificação das aprovações, datas de vencimento e incidência e recolhimento de impostos, conciliando e baixando as contas a pagar através do ERP.
+Responder pelo processo de recebimento de valores, incluindo a cobrança, analisando, conciliando e baixando as contas a receber através do ERP.
+Responder pelo controle e as respectivas atualizações do fluxo de caixa e suas projeções semanal, mensal e anual, através de análise de orçamentos e contas a pagar e receber.
+Responder pela análise e apresentação de rentabilidade das aplicações, a fim de contribuir com a saúde financeira da empresa.
+Controlar os financiamentos existentes, acompanhando o saldo devedor, amortizações e taxas de juros, sugerindo ações que reduzam as despesas financeiras, a fim de subsidiar a tomada de decisão estratégica.
+Responder pelo acesso aos gerenciadores eletrônicos dos bancos, acompanhando saldos, realizando agendamentos de contas a pagar e receber.
+Contribuir com a implantação dos processos financeiros em novos contratos, através de diagnósticos das necessidades, realizando posteriormente a parametrização do ERP.
+Responder pelo atendimento a clientes externos/internos e fornecedores, através de diversos canais de comunicação e pessoalmente.
+Realizar o monitoramento dos indicadores da área, identificando fragilidades e distorções, produzindo relatórios periódicos, a fim de subsidiar a tomada de decisão em nível estratégico.
+Realizar a organização dos arquivos físicos e digitais da área, através do cumprimento de procedimentos e práticas estabelecidas pelo setor Contábil, de Arquivologia e LGPD.
+Responder pelo controle dos cartões de crédito corporativos, analisando criticamente a prestação de contas dos gastos, conferindo os documentos, reportando e tratando inconsistências e gerando relatórios analíticos.
+Contribuir com o desenvolvimento e implementação de melhorias em sistemas, processos e políticas da área financeira.
+Realizar e/ou apoiar o lançamento de notas fiscais e faturas, seguindo os procedimentos internos e normativos, a fim de contribuir para a correta escrituração fiscal.
+Cooperar com as demais áreas da empresa, disseminando o conhecimento e as experiências.
+
+Requisitos e qualificações
+Obrigatório:
+Curso superior em Gestão Financeira, Administração, Contabilidade, Economia ou áreas afins
+Experiência na área Financeira (Fluxo de caixa, Sistemas bancários, Financiamento e Aplicações financeiras)
+Pacote Office
+
+Desejável:
+Experiência em empresa do setor elétrico`;
+
+/* ===== dicionário: [rótulo, variantes (* = prefixo), categoria, genérico] ===== */
+const LEX_RAW=[
+ ["Contas a pagar","contas a pagar|processos de pagamento|processo de pagamento|pagamento*","fin"],
+ ["Contas a receber","contas a receber|a receber|recebimento*|receitas","fin"],
+ ["Cobrança","cobranca*","fin"],
+ ["Fluxo de caixa","fluxo de caixa","fin"],
+ ["Projeções financeiras","projecao*|projecoes|projetad*","fin"],
+ ["Conciliação bancária","concilia*","fin"],
+ ["Baixa de títulos","baixa de titulos|baixando|baixar titulos","fin"],
+ ["Tesouraria","tesouraria","fin"],
+ ["Faturamento","faturamento","fin"],
+ ["Aplicações financeiras","aplicacoes financeiras|aplicacoes|investimento*|rentabilidade","fin"],
+ ["Financiamentos","financiamento*|saldo devedor|amortizac*|amortizacoes","fin"],
+ ["Taxas de juros","juros","fin"],
+ ["Despesas financeiras","despesas financeiras","fin"],
+ ["Gerenciadores bancários","gerenciador*|internet banking|sistemas bancarios|banco*","fin"],
+ ["Agendamento de pagamentos","agendamento*","fin"],
+ ["Orçamento","orcament*","fin"],
+ ["Inadimplência","inadimplencia|adimplemento","fin"],
+ ["Cartões corporativos","cartoes de credito|cartao de credito|cartao corporativo|cartoes corporativos","fin"],
+ ["Prestação de contas","prestacao de contas|prestacoes de contas","fin"],
+ ["DRE","dre","fin"],
+ ["Balanço patrimonial","balanco*","fin"],
+ ["Capital de giro","capital de giro|ncg","fin"],
+ ["Rotinas contábeis","lancamentos contabeis|rotinas contabeis|escrituracao contabil","fin"],
+ ["Auditoria","auditoria*","fin"],
+ ["Custos","custos|custeio","fin"],
+ ["Controladoria","controladoria","fin"],
+ ["Controle financeiro","controle financeiro|controle*|controlar","fin",1],
+ ["Experiência na área financeira","area financeira|financeir*","fin",1],
+ ["Análise financeira","analise*|analisando|analisar","ges",1],
+ ["Tributos e impostos","imposto*|tributo*|tributari*|recolhimento","fisc"],
+ ["Notas fiscais","notas fiscais|nota fiscal|faturas","fisc"],
+ ["Escrituração fiscal","escrituracao","fisc"],
+ ["Conformidade fiscal","conformidade|compliance","fisc"],
+ ["LGPD","lgpd","fisc"],
+ ["ERP","erp","sis"],
+ ["SAP","sap","sis"],
+ ["TOTVS","totvs|protheus","sis"],
+ ["Parametrização de sistemas","parametriza*","sis"],
+ ["Indicadores (KPIs)","indicador*|kpi*","ges"],
+ ["Relatórios gerenciais","relatorio*","ges"],
+ ["Apoio à tomada de decisão","tomada de decisao|suporte a gerencia|diretoria","ges"],
+ ["Gestão de contratos","contratos","ges"],
+ ["Planejamento","planejamento|planejar","ges"],
+ ["Implantação de processos","implantac*|implanta*|implementa*","proc"],
+ ["Melhoria de processos","melhoria*|aperfeicoar|otimiza*|padroniza*","proc"],
+ ["Procedimentos internos","procedimentos|politicas internas|normativos","proc"],
+ ["Gestão documental","arquivo*|arquivologia|gestao documental|documentacao","proc"],
+ ["Atendimento a clientes","atendimento*|clientes","rel"],
+ ["Relacionamento com fornecedores","fornecedor*|forncedores|terceiros|prestadores","rel"],
+ ["Pacote Office","pacote office|office","tool"],
+ ["Excel","excel","tool"],
+ ["Power BI","power bi","tool"],
+ ["Automação (RPA/Power Automate)","power automate|rpa|automac*|automatiz*","tool"],
+ ["Linguagem R","linguagem r","tool"],
+ ["Python","python","tool"],
+ ["SQL","sql","tool"],
+ ["VBA","vba|macros","tool"],
+ ["Formação superior na área","gestao financeira|administracao|contabilidade|economia|ciencias economicas|curso superior|ensino superior|bacharel*|graduac*","form",1],
+ ["Setor elétrico","setor eletrico|energia|eletric*","set"],
+ ["Trabalho em equipe","cooperar|equipe*|demais areas|times","comp",1],
+ ["Comunicação","comunicac*","comp",1],
+ ["Negociação","negocia*","comp"],
+ ["Liderança","lideran*|coordena*","comp"],
+ ["Inglês","ingles","lang"],
+ ["Espanhol","espanhol","lang"]
+];
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const mk=v=>{const p=v.endsWith('*');if(p)v=v.slice(0,-1);return new RegExp('(?:^| )'+reEsc(v)+(p?'[a-z0-9]*':'')+'(?= |$)','g')};
+const LEX=LEX_RAW.map(([t,v,c,x])=>({t,c,x:!!x,re:v.split('|').map(mk)}));
+const norm=s=>' '+String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()+' ';
+const cnt=(n,e)=>e.re.reduce((a,r)=>a+((n.match(r)||[]).length),0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+/* ===== análise da vaga ===== */
+const W={intro:.6,atr:2,req:3,des:1.5,ben:0};
+function analyzeJob(text){
+ const acc=new Map();let sec='intro';
+ for(const line of String(text||'').split(/\n/)){
+  const n=norm(line);if(!n.trim())continue;
+  if(line.trim().length<70){let h=null;
+   if(/ beneficio/.test(n))h='ben';
+   else if(/ (desejave|diferencia|nice to have)/.test(n))h='des';
+   else if(/ (obrigatori|requisito|qualificac|exigenc|pre requisito|o que buscamos|o que esperamos|perfil desejado)/.test(n))h='req';
+   else if(/ (responsabilidade|atribuic|atividades|o que voce vai fazer|desafios|principais)/.test(n))h='atr';
+   else if(/ (sobre a vaga|sobre a empresa|sobre nos|quem somos)/.test(n))h='intro';
+   if(h){sec=h;if(n.trim().split(' ').length<=4)continue}}
+  for(const e of LEX){const c=cnt(n,e);if(!c)continue;
+   const o=acc.get(e.t)||{e,freq:0,w:0,secs:new Set(),line:''};o.freq+=c;if(W[sec]>o.w){o.w=W[sec];o.line=line.trim()}o.secs.add(sec);acc.set(e.t,o)}
+ }
+ return [...acc.values()].filter(o=>o.w>0).map(o=>({...o,imp:o.w*(1+0.5*Math.log(o.freq))*(o.e.x?.6:1),
+  tag:o.secs.has('req')?'Obrigatório':o.secs.has('atr')?'Atribuição':o.secs.has('des')?'Desejável':'Contexto'})).sort((a,b)=>b.imp-a.imp);
+}
+function score(textN,terms,topN=textN){
+ let tot=0,got=0,rt=0,rg=0;const hit=new Set();
+ for(const t of terms){const h=cnt(textN,t.e)>0;tot+=t.imp;if(h){got+=t.imp*(cnt(topN,t.e)?1:.8);hit.add(t.e.t)}
+  if(t.tag==='Obrigatório'){rt++;if(h)rg++}}
+ return{s:tot?Math.round(100*got/tot):0,hit,rt,rg,n:terms.length,h:hit.size};
+}
+
+/* ===== modelo do currículo: texto marcado <-> estrutura ===== */
+const KINDS=[['resumo',/^ (resumo|objetivo|perfil|sobre mim|apresentacao|sumario)/],['exp',/ (experiencia|historico profissional|trajetoria)/],['comp',/ (competencia|habilidade|conhecimento|skills|ferramenta)/],['form',/ (formacao|escolaridade|educacao|academic)/],['cursos',/ (curso|certifica|extracurricular|qualificac|complementar|treinamento)/],['idiomas',/ (idioma|linguas)/]];
+const kindOf=h=>{const n=norm(h);for(const[k,r]of KINDS)if(r.test(n))return k;return'outro'};
+const STD={resumo:'Resumo profissional',comp:'Competências',exp:'Experiência profissional',form:'Formação acadêmica',cursos:'Cursos e certificações',idiomas:'Idiomas'};
+const CKEY={nome:'nome',telefone:'telefone',celular:'telefone',fone:'telefone',email:'email',cidade:'cidade',local:'cidade',endereco:'endereco',linkedin:'linkedin'};
+function parseMarkup(txt){
+ const R={nome:'',contato:{outros:[]},secoes:[]};let sec=null;
+ for(const raw of String(txt||'').split(/\r?\n/)){const l=raw.trim();if(!l)continue;
+  if(/^==/.test(l)){sec={h:l.replace(/^=+\s*/,''),blocks:[]};sec.k=kindOf(sec.h);R.secoes.push(sec);continue}
+  if(!sec){const m=l.match(/^([^:]{2,14}):\s*(.*)$/),key=m&&CKEY[norm(m[1]).trim().replace(/ /g,'')];
+   if(key==='nome')R.nome=m[2];else if(key)R.contato[key]=m[2];else if(!R.nome)R.nome=l;else R.contato.outros.push(l);continue}
+  const last=sec.blocks[sec.blocks.length-1];
+  if(/^\*\s*/.test(l)){sec.blocks.push({t:'item',f:l.replace(/^\*\s*/,'').split('|').map(s=>s.trim()).filter(Boolean),b:[]});continue}
+  if(/^[-•●▪]\s*/.test(l)){const x=l.replace(/^[-•●▪]\s*/,'');if(last&&last.t==='item')last.b.push(x);else sec.blocks.push({t:'li',x});continue}
+  const kv=sec.k==='comp'&&l.match(/^([^:]{2,45}):\s*(.+)$/);
+  if(kv){sec.blocks.push({t:'kv',a:kv[1].trim(),b:kv[2].replace(/\.$/,'').split(/\s*[,;]\s*/).filter(Boolean)});continue}
+  sec.blocks.push({t:'p',x:l});
+ }
+ return R;
+}
+function toMarkup(R){
+ const c=R.contato||{},L=['NOME: '+(R.nome||'')];
+ [['TELEFONE','telefone'],['EMAIL','email'],['CIDADE','cidade'],['ENDEREÇO','endereco'],['LINKEDIN','linkedin']].forEach(([a,k])=>c[k]&&L.push(a+': '+c[k]));
+ (c.outros||[]).forEach(x=>L.push(x));
+ for(const s of R.secoes){L.push('','== '+s.h);
+  for(const b of s.blocks){if(b.t==='item'){L.push('* '+b.f.join(' | '));b.b.forEach(x=>L.push('- '+x))}
+   else if(b.t==='kv')L.push(b.a+': '+b.b.join(', '));else if(b.t==='li')L.push('- '+b.x);else L.push(b.x)}}
+ return L.join('\n')+'\n';
+}
+function flat(R){return [R.nome,...R.secoes.flatMap(s=>[s.h,...s.blocks.flatMap(b=>b.t==='item'?[...b.f,...b.b]:b.t==='kv'?[b.a,...b.b]:[b.x])])].join('\n')}
+const secText=(R,ks)=>norm(R.secoes.filter(s=>ks.includes(s.k)).map(s=>s.blocks.map(b=>b.t==='kv'?b.a+' '+b.b.join(' '):b.x||'').join(' ')).join(' '));
+const expItems=R=>R.secoes.filter(s=>s.k==='exp').flatMap(s=>s.blocks.filter(b=>b.t==='item'));
+
+/* ===== leitura de arquivo: linhas -> estrutura ===== */
+const MONTHS='janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez';
+const DATEWORDS=new RegExp(`\\b(${MONTHS}|de|a|ate|atual|atualmente|presente|o momento|momento|previsao|termino|conclusao|concluido|concluida|cursando|inicio|desde|em andamento|andamento|hoje|carga|horaria|h)\\b`,'g');
+function isDateLine(s){const t=norm(s);if(s.length>70)return false;if(!/(19|20)\d{2}|atual|presente|momento/.test(t))return false;
+ return t.replace(DATEWORDS,' ').replace(/\d+/g,' ').replace(/\s+/g,'').length<3}
+const BUL=/^\s*[•●▪◦‣⁃■□➢✓✔·\-–*]\s*/;
+const HEADW=/^ (resumo|objetivo|perfil|sobre|experiencia|experiencias|historico|competencias|habilidades|conhecimentos|formacao|educacao|escolaridade|cursos|certificacoes|qualificacoes|idiomas|linguas|atividades|outras|informacoes|projetos|voluntariado|trabalho voluntario|premios|ferramentas)/;
+function isHeader(s){const t=s.trim().replace(/:$/,'');if(!t||t.length>48||/\d|@/.test(t))return false;const w=t.split(/\s+/).length;
+ if(w<=5&&t===t.toUpperCase()&&/[A-ZÀ-Ú]{3}/.test(t))return true;return w<=4&&HEADW.test(norm(t))}
+const CITY=/^(.*?)[,\s]+([A-ZÀ-Úa-zà-ú][\wÀ-ú.' ]+?\s?[–-]\s?[A-Z]{2})\s*$/;
+function splitHead(line){
+ let parts;
+ if(line.includes(' — '))parts=[line.slice(0,line.indexOf(' — ')),line.slice(line.indexOf(' — ')+3)];
+ else if(line.includes(' | '))parts=line.split(' | ');
+ else{const m=line.match(/^(.+?)\s[-–]\s(.+)$/);parts=m&&!/^[A-Z]{2}\b/.test(m[2])?[m[1],m[2]]:[line]}
+ const out=[];parts.forEach((p,i)=>{p=p.trim();const m=i>0||parts.length===1?p.match(CITY):null;if(m&&m[1]){out.push(m[1].trim().replace(/,$/,''),m[2].trim())}else if(p)out.push(p)});
+ return out;
+}
+const contTo=(prev,s)=>prev&&(!/[.;:!?]$/.test(prev)||/^[a-zà-ú(]/.test(s));
+function fromLines(lines){
+ const R={nome:'',contato:{outros:[]},secoes:[]};let sec=null,i=0,buf=[];
+ const clean=lines.map(l=>({s:String(l.s||'').replace(/\u0001/g,' ').replace(/\s+/g,' ').trim(),bul:!!l.bul,raw:l.s})).filter(l=>l.s);
+ if(!clean.length)return R;
+ const nm=clean[0].s;R.nome=nm===nm.toUpperCase()?nm.toLowerCase().replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase()).replace(/ (Da|De|Do|Dos|Das|E) /g,m=>m.toLowerCase()):nm;i=1;
+ for(;i<clean.length&&!isHeader(clean[i].s);i++){
+  for(let tok of clean[i].s.split(/\s*[•|·]\s*|\s{3,}/)){tok=tok.trim();if(!tok)continue;const c=R.contato;
+   if(/@/.test(tok)&&!c.email)c.email=tok.replace(/^e-?mail:?\s*/i,'');
+   else if(/linkedin/i.test(tok))c.linkedin=tok.replace(/^linkedin\s*:\s*/i,'').replace(/^https?:\/\/(www\.)?/,'');
+   else if(/\(?\d{2}\)?\s?9?\s?\d{4,5}[-\s]?\d{4}/.test(tok)&&!c.telefone)c.telefone=tok.replace(/^(tel|telefone|celular|cel)[.:]?\s*/i,'');
+   else if(/^(rua|r\.|av\.?|avenida|travessa|rodovia|alameda|estrada|praça|servidão)\b/i.test(tok))c.endereco=tok;
+   else if(/[–-]\s?[A-Z]{2}$/.test(tok)&&tok.length<45&&!c.cidade)c.cidade=tok;
+   else c.outros.push(tok)}}
+ const flush=end=>{if(!buf.length)return;
+  if(sec&&['exp','form','cursos'].includes(sec.k)){const lb=sec.blocks[sec.blocks.length-1];
+   if(end&&buf.length===1&&lb&&lb.t==='item'&&!/(19|20)\d{2}/.test(buf[0])){lb.b.push(buf[0].replace(/\.?$/,'.'));buf=[];return}
+   const f=buf.flatMap((b,j)=>j===0?splitHead(b):splitHead(b).length>1?splitHead(b):[b]);
+   const it={t:'item',f,b:[]};const y=f[f.length-1].match(/^(.*?)\s*\((\d{4})\)$/);if(y&&f.length>=1){f[f.length-1]=y[1];f.push(y[2])}
+   sec.blocks.push(it)}else if(sec)sec.blocks.push({t:'p',x:buf.join(' ')});buf=[]};
+ const start=h=>{flush(1);sec={h:h.replace(/:$/,'').trim(),blocks:[]};sec.h=sec.h===sec.h.toUpperCase()?sec.h[0]+sec.h.slice(1).toLowerCase():sec.h;sec.k=kindOf(sec.h);R.secoes.push(sec)};
+ for(;i<clean.length;i++){const{s,bul,raw}=clean[i];
+  if(isHeader(s)&&!bul){start(s);continue}
+  if(!sec)start('Informações');
+  const last=sec.blocks[sec.blocks.length-1];
+  const items=['exp','form','cursos'].includes(sec.k);
+  /* data alinhada à direita na mesma linha */
+  if(items&&raw.includes('\u0001')){const parts=raw.split('\u0001').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);const d=parts[parts.length-1];
+   if(parts.length>1&&isDateLine(d)){buf.push(parts.slice(0,-1).join(' '));const f=buf.flatMap(b=>splitHead(b));sec.blocks.push({t:'item',f:[...f,d],b:[]});buf=[];continue}}
+  const isB=bul||BUL.test(s),x=s.replace(BUL,'').trim();
+  if(items){
+   if(isDateLine(s)&&!isB){if(buf.length){const f=buf.flatMap((b,j)=>j===0?splitHead(b):splitHead(b));sec.blocks.push({t:'item',f:[...f,s],b:[]});buf=[]}
+    else if(last&&last.t==='item'&&!last.b.length&&!isDateLine(last.f[last.f.length-1]))last.f.push(s);else buf.push(s);continue}
+   if(isB){flush();const it=sec.blocks[sec.blocks.length-1];if(it&&it.t==='item')it.b.push(x);else sec.blocks.push({t:'li',x});continue}
+   if(!buf.length&&last&&last.t==='item'&&last.b.length&&contTo(last.b[last.b.length-1],s)){last.b[last.b.length-1]+=' '+s;continue}
+   buf.push(s);continue}
+  flush();
+  if(sec.k==='comp'){const kv=x.match(/^([^:]{2,45}):\s*(.+)$/);
+   if(kv){sec.blocks.push({t:'kv',a:kv[1].trim(),b:kv[2].replace(/\.$/,'').split(/\s*[,;]\s*/).filter(Boolean),open:!/[,;.]\s*$/.test(kv[2])});continue}
+   if(!isB&&last&&last.t==='kv'&&!/\.$/.test(last.b[last.b.length-1]||'')){const more=s.replace(/\.$/,'').split(/\s*[,;]\s*/).filter(Boolean);
+    if(last.open&&more.length)last.b.push(last.b.pop()+' '+more.shift());last.b.push(...more);last.open=!/[,;.]\s*$/.test(s);continue}}
+  if(isB){sec.blocks.push({t:'li',x});continue}
+  if(last&&(last.t==='p'||last.t==='li')&&contTo(last.x,s)){last.x+=' '+s;continue}
+  sec.blocks.push({t:'p',x:s});
+ }
+ flush(1);
+ /* "A e B" no último item de competências vira dois itens */
+ R.secoes.filter(s=>s.k==='comp').forEach(s=>s.blocks.forEach(b=>{if(b.t==='kv'){const l=b.b.pop();b.b.push(...(l.includes(' e ')&&b.b.length?l.split(' e '):[l]))}}));
+ return R;
+}
+
+/* ===== leitores de arquivo ===== */
+function loadScript(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)&&loadScript[src])return ok();const s=document.createElement('script');s.src=src;s.onload=()=>{loadScript[src]=1;ok()};s.onerror=()=>no(new Error('Sem conexão para carregar '+src.split('/')[4]));document.head.appendChild(s)})}
+async function readPdf(buf){
+ await loadScript(CDN.pdfw);await loadScript(CDN.pdf);const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=CDN.pdfw;
+ const pdf=await lib.getDocument({data:new Uint8Array(buf)}).promise;const lines=[];let images=0,gap=0,rows=0;
+ const IMG=[lib.OPS.paintImageXObject,lib.OPS.paintInlineImageXObject,lib.OPS.paintJpegXObject].filter(v=>v!=null);
+ for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),tc=await pg.getTextContent();
+  const its=tc.items.filter(t=>t.str!==undefined&&t.str!=='').map(t=>({s:t.str,x:t.transform[4],y:t.transform[5],w:t.width,h:Math.abs(t.transform[3])||10}));
+  its.sort((a,b)=>b.y-a.y||a.x-b.x);const grp=[];
+  for(const t of its){const g=grp.find(g=>Math.abs(g.y-t.y)<=Math.max(2,t.h*.35));if(g)g.it.push(t);else grp.push({y:t.y,it:[t]})}
+  grp.sort((a,b)=>b.y-a.y);
+  for(const g of grp){g.it.sort((a,b)=>a.x-b.x);let s='',end=null,big=false;
+   for(const t of g.it){if(end!==null){const d=t.x-end;if(d>t.h*3.5){s+='\u0001';big=true}else if(d>t.h*.15&&!s.endsWith(' ')&&!t.s.startsWith(' '))s+=' '}s+=t.s;end=t.x+t.w}
+   if(s.trim()){lines.push({s});rows++;if(big&&!isDateLine(s.split('\u0001').pop()))gap++}}
+  try{const ops=await pg.getOperatorList();images+=ops.fnArray.filter(f=>IMG.includes(f)).length}catch(e){}
+ }
+ return{lines,meta:{src:'pdf',pages:pdf.numPages,images,cols:rows?gap/rows:0,chars:lines.reduce((a,l)=>a+l.s.length,0)}};
+}
+async function unzipEntry(buf,want){
+ const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('O arquivo .docx parece corrompido.');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const td=new TextDecoder();
+ for(let k=0;k<n;k++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),nm=td.decode(u.subarray(p+46,p+46+nl));
+  if(nm===want){const o=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=u.subarray(o,o+cs);
+   if(meth===0)return td.decode(d);const st=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(st).text()}
+  p+=46+nl+xl+cl}
+ throw new Error('Não encontrei o texto dentro do .docx.');
+}
+async function readDocx(buf){
+ const xml=await unzipEntry(buf,'word/document.xml'),doc=new DOMParser().parseFromString(xml,'application/xml');
+ const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',lines=[];
+ for(const p of doc.getElementsByTagNameNS(W,'p')){let s='';for(const n of p.getElementsByTagNameNS(W,'*')){if(n.localName==='t')s+=n.textContent;else if(n.localName==='tab')s+='\u0001';else if(n.localName==='br')s+=' '}
+  const st=p.getElementsByTagNameNS(W,'pStyle')[0],bul=p.getElementsByTagNameNS(W,'numPr').length>0||(st&&/list|lista|bullet/i.test(st.getAttributeNS(W,'val')||''));
+  if(s.trim())lines.push({s,bul})}
+ return{lines,meta:{src:'docx',tables:doc.getElementsByTagNameNS(W,'tbl').length,images:doc.getElementsByTagNameNS(W,'drawing').length,chars:lines.reduce((a,l)=>a+l.s.length,0),pages:Math.ceil(lines.reduce((a,l)=>a+l.s.length,0)/3800)}};
+}
+
+/* ===== adaptação ===== */
+const lowerFirst=(t,c)=>['tool','sis','lang'].includes(c)||/^[A-Z]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+const joinPt=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const MI={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+function careerYears(R){let min=null;
+ for(const it of expItems(R)){const d=norm(it.f[it.f.length-1]),m=d.match(new RegExp(`(?:(${MONTHS})\\s*(?:de\\s*)?|(\\d{1,2})\\s)?((?:19|20)\\d{2})`));
+  if(!m)continue;const mo=m[1]?MI[m[1].slice(0,3)]:m[2]?+m[2]:1,v=+m[3]*12+mo-1;if(min===null||v<min)min=v}
+ if(min===null)return 0;const d=new Date();return Math.floor((d.getFullYear()*12+d.getMonth()-min)/12)}
+function applyAnswers(R,ans,extra){
+ const ex=expItems(R),novos=[],comps=[];
+ const add=(alvo,txt)=>{txt=String(txt||'').replace(/\s+/g,' ').trim();if(!txt)return;if(!/[.!?]$/.test(txt))txt+='.';txt=txt[0].toUpperCase()+txt.slice(1);const it=ex[+alvo||0];if(it){it.b.push(txt);novos.push(txt)}};
+ for(const[t,a]of Object.entries(ans||{})){if(a.r==='exp')add(a.alvo,a.txt);else if(a.r==='comp')comps.push(t)}
+ (extra||[]).forEach(x=>add(x.alvo,x.txt));
+ if(comps.length){let cs=R.secoes.find(s=>s.k==='comp');if(!cs){cs={h:STD.comp,k:'comp',blocks:[]};R.secoes.push(cs)}
+  let kv=cs.blocks.find(b=>b.t==='kv'&&b.a==='Outros conhecimentos');if(!kv){kv={t:'kv',a:'Outros conhecimentos',b:[]};cs.blocks.push(kv)}comps.forEach(c=>kv.b.includes(c)||kv.b.push(c))}
+ return novos;
+}
+const ORD={resumo:0,comp:1,exp:2,form:3,cursos:4,idiomas:5,outro:6};
+function tailor(R0,terms,o){
+ const R=JSON.parse(JSON.stringify(R0)),novos=applyAnswers(R,o.ans,o.extra),info={renamed:[],moved:0,cut:0,novos};
+ const bs=s=>{const n=norm(s);return terms.reduce((a,t)=>a+(cnt(n,t.e)?t.imp:0),0)};
+ R.secoes.forEach(s=>{const n=STD[s.k];if(n&&norm(n)!==norm(s.h)){info.renamed.push([s.h,n]);s.h=n}});
+ R.secoes.sort((a,b)=>ORD[a.k]-ORD[b.k]);
+ let rs=R.secoes.find(s=>s.k==='resumo');if(!rs){rs={h:STD.resumo,k:'resumo',blocks:[]};R.secoes.unshift(rs);info.newSum=1}
+ let cs=R.secoes.find(s=>s.k==='comp');if(!cs){cs={h:STD.comp,k:'comp',blocks:[]};R.secoes.splice(1,0,cs)}
+ const allN=norm(flat(R)),have=terms.filter(t=>cnt(allN,t.e)>0);
+ info.key=have.filter(t=>!t.e.x&&!['form','lang','comp','rel'].includes(t.e.c)).slice(0,10).map(t=>t.e.t);
+ const onlyComp=new Set(Object.entries(o.ans||{}).filter(([,a])=>a.r==='comp').map(([t])=>t));
+ const top=have.filter(t=>!onlyComp.has(t.e.t)&&!t.e.x&&['fin','fisc','sis','ges','proc'].includes(t.e.c)).slice(0,5).map(t=>lowerFirst(t.e.t,t.e.c));info.top=top.length;
+ const orig=rs.blocks.filter(b=>b.t!=='item').map(b=>b.x||'').join(' ').trim(),anos=careerYears(R);
+ const fm=orig.match(/\bcom foco em (.+)$/i),tail=fm?'Foco em '+fm[1]:orig;
+ const head=(o.cargo||'Profissional')+(anos>=1?` com mais de ${anos} ano${anos>1?'s':''} de experiência`:'')+(top.length?(anos>=1?', ':' ')+'com atuação em '+joinPt(top):'')+'.';
+ const auto=head+(tail?' '+tail:'');
+ rs.blocks=[{t:'p',x:o.sum??auto}];
+ cs.blocks.forEach(b=>{if(b.t==='kv')b.b=[...b.b].sort((x,y)=>bs(y)-bs(x))});
+ if(info.key.length)cs.blocks.unshift({t:'kv',a:'Competências-chave',b:info.key});
+ let ei=0,ci=0;
+ R.secoes.forEach(s=>{if(s.k!=='exp'&&s.k!=='cursos')return;
+  s.blocks=s.blocks.filter(b=>{if(b.t!=='item')return true;b.id=s.k==='exp'?ei++:'c'+ci++;return !(s.k==='exp'&&o.excl[b.id])});
+  s.blocks.forEach(b=>{if(b.t!=='item')return;const so=b.b.map((x,j)=>({x,j,v:bs(x)})).sort((a,c)=>c.v-a.v||a.j-c.j);
+   if(so.some((q,j)=>q.j!==j))info.moved++;let L=so.map(q=>q.x);if(s.k==='exp'&&b.id>=3&&L.length>o.maxOld){info.cut++;L=L.slice(0,o.maxOld)}b.b=L})});
+ return{R,auto,info};
+}
+function applyAI(R,ai){
+ if(!ai)return R;R=JSON.parse(JSON.stringify(R));
+ const rs=R.secoes.find(s=>s.k==='resumo');if(rs&&ai.resumo)rs.blocks=[{t:'p',x:String(ai.resumo)}];
+ const cs=R.secoes.find(s=>s.k==='comp');if(cs&&Array.isArray(ai.competencias)&&ai.competencias.length)cs.blocks=ai.competencias.map(g=>({t:'kv',a:String(g.grupo||''),b:(g.itens||[]).map(String)}));
+ expItems(R).forEach(it=>{const a=(ai.experiencias||[]).find(y=>String(y.id)===String(it.id));if(a&&Array.isArray(a.topicos)&&a.topicos.length)it.b=a.topicos.map(String)});
+ return R;
+}
+
+/* ===== saída ===== */
+function docNodes(R,o){
+ const c=R.contato||{},N=[{k:'name',t:R.nome||'Seu nome'}];
+ const l1=[c.telefone,c.email,c.cidade].filter(Boolean).join(' • ');if(l1)N.push({k:'contact',t:l1});
+ const l2=[o.end?c.endereco:'',c.linkedin,...(c.outros||[])].filter(Boolean).join(' • ');if(l2)N.push({k:'contact',t:l2});
+ for(const s of R.secoes){if(!s.blocks.length)continue;N.push({k:'h',t:s.h});
+  for(const b of s.blocks){
+   if(b.t==='item'){const f=b.f,r=f.length>1?f[f.length-1]:'',mid=f.slice(1,-1).filter(Boolean);N.push({k:'role',t:f[0]+(mid.length?' — '+mid.join(', '):''),r});b.b.forEach(x=>N.push({k:'li',t:x}))}
+   else if(b.t==='kv')N.push({k:'kv',a:b.a,b:b.b.join(', ')});else N.push({k:b.t==='li'?'li':'p',t:b.x})}}
+ return N;
+}
+function toHTML(N,nov){const nw=new Set(nov||[]);return N.map(n=>n.k==='name'?`<div class="nm">${esc(n.t)}</div>`:n.k==='contact'?`<div class="ct">${esc(n.t)}</div>`:n.k==='h'?`<div class="h">${esc(n.t)}</div>`:
+ n.k==='kv'?`<p><b>${esc(n.a)}:</b> ${esc(n.b)}</p>`:n.k==='role'?`<div class="rl">${esc(n.t)}<span>${esc(n.r)}</span></div>`:n.k==='li'?`<div class="li${nw.has(n.t)?' nw':''}">• ${esc(n.t)}</div>`:`<p>${esc(n.t)}</p>`).join('')}
+function toTxt(N){return N.map(n=>n.k==='name'?n.t.toUpperCase():n.k==='h'?'\n'+n.t.toUpperCase():n.k==='kv'?n.a+': '+n.b:n.k==='role'?'\n'+n.t+(n.r?' | '+n.r:''):n.k==='li'?'- '+n.t:n.t).join('\n').trim()+'\n'}
+async function makePdf(N){
+ await loadScript(CDN.jspdf);const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),M=18,Wd=210-2*M,LH=4.4;let y=18;
+ const need=h=>{if(y+h>281){d.addPage();y=16}},F=(st,sz)=>{d.setFont('helvetica',st);d.setFontSize(sz)};
+ d.setProperties({title:'Currículo — '+(N[0]&&N[0].t||''),creator:'Currículo sob medida'});
+ for(const n of N){
+  if(n.k==='name'){F('bold',16);need(8);d.text(n.t.toUpperCase(),105,y,{align:'center'});y+=6.5}
+  else if(n.k==='contact'){F('normal',9);for(const l of d.splitTextToSize(n.t,Wd)){need(4);d.text(l,105,y,{align:'center'});y+=4}}
+  else if(n.k==='h'){y+=3.2;need(10);F('bold',10.5);d.text(n.t.toUpperCase(),M,y);y+=1.5;d.setLineWidth(.3);d.line(M,y,M+Wd,y);y+=4.6}
+  else if(n.k==='p'){F('normal',10);for(const l of d.splitTextToSize(n.t,Wd)){need(LH);d.text(l,M,y);y+=LH}y+=.8}
+  else if(n.k==='kv'){F('bold',10);const lab=n.a+': ',lw=d.getTextWidth(lab);F('normal',10);const first=d.splitTextToSize(n.b,Wd-lw)[0]||'',rest=n.b.slice(first.length).trim();
+   need(LH);F('bold',10);d.text(lab,M,y);F('normal',10);d.text(first,M+lw,y);y+=LH;if(rest)for(const l of d.splitTextToSize(rest,Wd)){need(LH);d.text(l,M,y);y+=LH}y+=.6}
+  else if(n.k==='role'){y+=1.6;F('italic',9.5);const rw=n.r?d.getTextWidth(n.r)+4:0;F('bold',10);const ls=d.splitTextToSize(n.t,Wd-rw);need(LH*ls.length+2);
+   ls.forEach((l,j)=>{d.text(l,M,y);if(j===0&&n.r){F('italic',9.5);d.text(n.r,M+Wd,y,{align:'right'});F('bold',10)}y+=LH})}
+  else if(n.k==='li'){F('normal',10);const ls=d.splitTextToSize(n.t,Wd-4.5);ls.forEach((l,j)=>{need(LH);if(j===0)d.text('•',M+1,y);d.text(l,M+4.5,y);y+=LH})}
+ }
+ return d.output('blob');
+}
+const xe=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function run(t,{b,i,sz=21}={}){return `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${b?'<w:b/>':''}${i?'<w:i/>':''}<w:sz w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`}
+function para(r,{jc,after=40,before=0,bdr,ind,tab}={}){return `<w:p><w:pPr>${tab?'<w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs>':''}${bdr?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>':''}<w:spacing w:before="${before}" w:after="${after}"/>${ind?'<w:ind w:left="284" w:hanging="200"/>':''}${jc?`<w:jc w:val="${jc}"/>`:''}</w:pPr>${r}</w:p>`}
+function docXml(N){const body=N.map(n=>n.k==='name'?para(run(n.t.toUpperCase(),{b:1,sz:32}),{jc:'center'}):n.k==='contact'?para(run(n.t,{sz:19}),{jc:'center',after:20}):
+ n.k==='h'?para(run(n.t.toUpperCase(),{b:1,sz:22}),{before:220,after:80,bdr:1}):n.k==='kv'?para(run(n.a+': ',{b:1})+run(n.b)):
+ n.k==='role'?para(run(n.t,{b:1})+(n.r?'<w:r><w:tab/></w:r>'+run(n.r,{i:1}):''),{before:120,after:20,tab:1}):n.k==='li'?para(run('•  '+n.t),{after:20,ind:1,jc:'both'}):para(run(n.t),{after:60,jc:'both'})).join('');
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1134" w:bottom="1000" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(const b of u)c=CRC[(c^b)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const[name,str]of files){const nm=enc.encode(name),d=enc.encode(str),c=crc32(d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);const e=new DataView(new ArrayBuffer(46));
+  e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length}
+ const cl=cd.reduce((a,u)=>a+u.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cl,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+const docx=N=>zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],['word/document.xml',docXml(N)]]);
+
+/* ===== diagnóstico ===== */
+function diagnose(ctx){
+ const{R,meta,job,terms,before,after,T,N,o}=ctx,st=[],plan=[];
+ const mk=(n,t,q,items)=>{const lv=items.some(i=>i[0]==='bad')?'bad':items.some(i=>i[0]==='warn')?'warn':'ok';st.push({n,t,q,lv,items})};
+ /* 1. leitura */
+ const r=[],c=R.contato||{},ex=expItems(R);
+ if(meta.src==='exemplo')r.push(['ok','Exemplo carregado. Anexe o seu arquivo para checar o formato.']);
+ if(meta.src==='pdf'||meta.src==='docx'){
+  if(meta.chars<300){r.push(['bad','Quase nenhum texto foi lido: parece imagem ou escaneado. O ATS não lê imagem.']);plan.push(['Refaça o currículo em Word ou Google Docs e exporte em PDF com texto, porque o arquivo atual parece uma imagem.','#base'])}
+  else r.push(['ok','Texto lido sem problemas.']);
+  if(meta.cols>.18||meta.tables){r.push(['warn',meta.tables?'Usa tabela no layout: o ATS pode misturar as informações.':'Parece ter colunas lado a lado: o ATS lê da esquerda para a direita e pode misturar as partes.']);plan.push(['Use o PDF gerado aqui, que tem uma coluna só, em vez do arquivo atual.','#novo'])}
+  else r.push(['ok','Uma coluna, sem tabela.']);
+  if(meta.images)r.push(['warn',`${meta.images} imagem(ns) ou ícone(s): o ATS ignora, e o que estiver dentro deles se perde.`]);
+  if(meta.pages>2)r.push(['warn',`${meta.pages} páginas: o ideal é até 2.`]);
+  if(meta.name&&R.nome&&!norm(meta.name).includes(norm(R.nome).trim().split(' ')[0]))r.push(['warn',`Nome do arquivo (“${meta.name}”) não traz o seu nome. O programa já salva como Nome_Curriculo.`])}
+ r.push([c.email&&c.telefone?'ok':'bad',c.email&&c.telefone?'Telefone e e-mail encontrados.':'Não achei '+[!c.telefone&&'telefone',!c.email&&'e-mail'].filter(Boolean).join(' nem ')+'.']);
+ if(!c.email||!c.telefone)plan.push(['Coloque telefone e e-mail no topo do currículo (confira em “Currículo lido”).','#base']);
+ const kinds=new Set(R.secoes.map(s=>s.k));r.push([kinds.has('exp')&&kinds.has('form')?'ok':'bad',kinds.has('exp')&&kinds.has('form')?'Seções de experiência e formação reconhecidas.':'Não reconheci '+[!kinds.has('exp')&&'“Experiência”',!kinds.has('form')&&'“Formação”'].filter(Boolean).join(' nem ')+'. Use títulos padrão.']);
+ const semData=ex.filter(i=>!/(19|20)\d{2}|atual/i.test(i.f[i.f.length-1]||'')),semEmp=ex.filter(i=>i.f.length<3);
+ if(semData.length)r.push(['warn','Experiência sem período reconhecível: '+semData.map(i=>i.f[0]).join(', ')+'.']);
+ if(semEmp.length){r.push(['warn','Experiência sem nome da empresa: '+semEmp.map(i=>i.f[0]).join(', ')+'. O ATS lê cargo e empresa como par.']);plan.push(['Preencha a empresa de “'+semEmp.map(i=>i.f[0]).join('”, “')+'” em “Currículo lido”.','#base'])}
+ mk(1,'O sistema consegue ler?','Formato e dados básicos',r);
+ /* 2. filtros eliminatórios */
+ const f=[],jn=norm(job),cvn=norm(flat(R));
+ const form=terms.find(t=>t.e.t==='Formação superior na área');
+ if(form)f.push([after.hit.has(form.e.t)?'ok':'bad',after.hit.has(form.e.t)?'Formação exigida: atende.':'A vaga exige curso superior e não encontrei no currículo.']);
+ const ym=String(job).match(/(\d{1,2})\s*(?:\+|ou mais)?\s*anos?\s+(?:de\s+)?experi/i),anos=careerYears(R);
+ if(ym)f.push([anos>=+ym[1]?'ok':'bad',`Pede ${ym[1]} ano(s) de experiência; o currículo mostra cerca de ${anos}.`]);
+ if(/ ingles /.test(jn)){const lvl=(jn.match(/ (fluente|avancado|intermediario|basico) /)||[])[1];f.push([cvn.includes(' ingles ')?'ok':'bad',`A vaga cita inglês${lvl?' ('+lvl+')':''}; ${cvn.includes(' ingles ')?'o seu nível está no currículo, confira se atende.':'o currículo não informa o nível.'}`])}
+ if(/ cnh | carteira de habilitacao /.test(jn))f.push([/ cnh /.test(cvn)?'ok':'warn','A vaga pede CNH: costuma ser pergunta eliminatória no formulário. Se tiver, coloque no currículo.']);
+ if(/ disponibilidade (para|de) (viagens|viajar|mudanca)/.test(jn))f.push(['warn','A vaga pede disponibilidade para viagem ou mudança: responda com cuidado no formulário.']);
+ const reqMiss=terms.filter(t=>t.tag==='Obrigatório'&&!after.hit.has(t.e.t));
+ f.push([reqMiss.length?'bad':'ok',reqMiss.length?'Requisitos obrigatórios sem evidência: '+reqMiss.map(t=>t.e.t).join(', ')+'.':'Todos os requisitos obrigatórios aparecem.']);
+ if(reqMiss.length)plan.unshift(['Responda às perguntas sobre '+joinPt(reqMiss.map(t=>t.e.t.toLowerCase()))+': são requisitos obrigatórios.','#complete']);
+ if(!f.length)f.push(['ok','Nenhum filtro eliminatório identificado no texto da vaga.']);
+ mk(2,'Passa nos filtros eliminatórios?','O que pode cortar a candidatura de cara',f);
+ /* 3. ranqueamento */
+ const g=[],atrMiss=terms.filter(t=>t.tag==='Atribuição'&&!after.hit.has(t.e.t)&&!t.e.x),desMiss=terms.filter(t=>t.tag==='Desejável'&&!after.hit.has(t.e.t));
+ g.push([after.s>=75?'ok':after.s>=55?'warn':'bad',`Aderência ${before.s} → ${after.s} depois dos ajustes.`]);
+ g.push([after.h/Math.max(1,after.n)>=.7?'ok':'warn',`${after.h} de ${after.n} termos da vaga aparecem.`]);
+ if(atrMiss.length){g.push(['warn',`${atrMiss.length} atribuições da vaga sem evidência no currículo.`]);plan.push([`Veja se você já fez alguma destas atividades: ${atrMiss.slice(0,4).map(t=>t.e.t.toLowerCase()).join(', ')}${atrMiss.length>4?' e outras':''}. Se sim, conte em “Complete o que falta”.`,'#complete'])}
+ if(desMiss.length)g.push(['warn','Diferencial que falta: '+desMiss.map(t=>t.e.t).join(', ')+'.']);
+ g.push(['ok','Termos mais fortes levados para o resumo e para “Competências-chave”.']);
+ mk(3,'Fica bem ranqueado?','Comparação com as palavras da vaga',g);
+ /* 4. leitura humana */
+ const h=[],lis=N.filter(n=>n.k==='li'),q=lis.filter(n=>/\d/.test(n.t)).length,w=norm(toTxt(N)).trim().split(' ').length;
+ const tn=norm(toTxt(N)),rep=LEX.filter(e=>!e.x&&cnt(tn,e)>6).map(e=>e.t),sum=(T.secoes.find(s=>s.k==='resumo')||{blocks:[]}).blocks.map(b=>b.x).join(' ');
+ h.push([o.cargo&&norm(sum).includes(norm(o.cargo))?'ok':'warn',o.cargo&&norm(sum).includes(norm(o.cargo))?'O resumo abre com o cargo da vaga.':'Escreva o cargo da vaga no campo do topo: ele abre o resumo.']);
+ h.push([q/Math.max(1,lis.length)>=.3?'ok':'warn',`${q} de ${lis.length} tópicos têm números ou resultados.`]);
+ if(q/Math.max(1,lis.length)<.3)plan.push(['Acrescente números aos tópicos onde for verdade: volumes, prazos, economia, quantidade de clientes ou contratos.','#base']);
+ h.push([w<=850?'ok':'warn',`Cerca de ${w} palavras (${w<=850?'até 2 páginas':'passa de 2 páginas; reduza tópicos antigos'}).`]);
+ if(rep.length)h.push(['warn','Repetido demais: '+rep.join(', ')+'.']);
+ if(c.endereco&&!o.end)h.push(['ok','Endereço completo omitido; fica só cidade e estado.']);
+ mk(4,'O recrutador se interessa?','Os primeiros segundos de leitura',h);
+ if(!plan.length)plan.push(['Baixe o PDF do novo currículo e candidate-se. Na Gupy, copie também os textos para os campos do perfil.','#novo']);
+ else plan.push(['Baixe o novo PDF e, na Gupy, copie os textos também para os campos de experiência e habilidades do perfil.','#novo']);
+ return{st,plan};
+}
+
+/* ===== IA grátis ===== */
+function buildPrompt(T,terms,job,o,novos){
+ const miss=terms.filter(t=>!cnt(norm(flat(T)),t.e)).map(t=>t.e.t);
+ const cv={resumo:(T.secoes.find(s=>s.k==='resumo')||{blocks:[]}).blocks.map(b=>b.x).join(' '),competencias:(T.secoes.find(s=>s.k==='comp')||{blocks:[]}).blocks.filter(b=>b.t==='kv').map(b=>({grupo:b.a,itens:b.b})),
+  experiencias:expItems(T).map(i=>({id:i.id,titulo:i.f.join(' | '),topicos:i.b}))};
+ return `Você é especialista em recrutamento e em sistemas de triagem de currículos (ATS como Gupy, Workday, Kenoby). Reescreva o currículo abaixo para a vaga abaixo${o.cargo?' ('+o.cargo+(o.empresa?' na '+o.empresa:'')+')':''}.
+
+REGRAS OBRIGATÓRIAS
+1. Não invente nada: nenhuma empresa, cargo, data, número, ferramenta, certificação ou resultado que não esteja no currículo.
+2. Quando o candidato já faz algo que a vaga descreve com outra palavra, use a palavra exata da vaga (ex.: "recebimentos" vira "contas a receber").
+3. Coloque os termos mais importantes da vaga no resumo e no grupo "Competências-chave", porque o início do currículo pesa mais.
+4. Comece cada tópico com verbo de ação, no mesmo estilo do candidato, com no máximo 2 linhas.
+5. Mantenha todos os números e resultados que já existem; não crie números novos.
+6. Não repita a mesma palavra-chave mais de 3 vezes no currículo inteiro.
+7. Mantenha cada experiência com o mesmo "id"; use a mesma quantidade de tópicos ou menos.
+8. O resumo deve ter de 3 a 4 frases e começar pelo cargo da vaga.
+${novos.length?`9. Estes tópicos foram escritos agora pelo candidato; melhore a redação sem mudar o sentido: ${novos.map(x=>'"'+x+'"').join('; ')}.\n`:''}${novos.length?'10':'9'}. Termos da vaga que o candidato NÃO comprovou: ${miss.length?miss.join('; '):'nenhum'}. Não os coloque. Se achar que o candidato pode ter essa experiência, faça uma pergunta curta em "perguntas".
+
+Responda SOMENTE com um JSON válido, sem comentários, nesta estrutura:
+{"resumo":"...","competencias":[{"grupo":"...","itens":["..."]}],"experiencias":[{"id":0,"topicos":["..."]}],"perguntas":["..."]}
+
+=== VAGA ===
+${String(job).trim()}
+
+=== CURRÍCULO (JSON) ===
+${JSON.stringify(cv,null,1)}`;
+}
+function parseAI(txt){const a=txt.indexOf('{'),b=txt.lastIndexOf('}');if(a<0||b<a)throw new Error('Não encontrei um JSON na resposta.');
+ const j=JSON.parse(txt.slice(a,b+1));if(!j.resumo&&!j.experiencias)throw new Error('O JSON não tem "resumo" nem "experiencias".');return j}
+function auditAI(ai,base){
+ const out=[],txt=[ai.resumo||'',...(ai.competencias||[]).flatMap(g=>g.itens||[]),...(ai.experiencias||[]).flatMap(x=>x.topicos||[])].join('\n');
+ const nums=s=>new Set((s.match(/\d+(?:[.,]\d+)?/g)||[]).map(v=>v.replace(',','.'))),bn=nums(base),nn=[...nums(txt)].filter(v=>!bn.has(v));
+ if(nn.length)out.push('Números que não estão no seu currículo: '+nn.join(', ')+'. Confira ou apague.');
+ const tn=norm(txt),bN=norm(base),nt=LEX.filter(e=>cnt(tn,e)&&!cnt(bN,e)).map(e=>e.t);
+ if(nt.length)out.push('Termos novos que a IA incluiu: '+nt.join(', ')+'. Mantenha só se for verdade.');
+ return out;
+}
+
+/* ===== interface ===== */
+if(typeof document!=='undefined'){
+ const $=s=>document.querySelector(s),KEY='curriculo-sob-medida-pub-v1';
+ let S={base:BASE0,meta:{src:'exemplo'},job:JOB0,cargo:'Analista Financeiro',empresa:'Cotesa',o:{end:false,maxOld:3,excl:{}},sum:null,ai:null,ans:{},extra:[],sample:true};
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.base)S={...S,...s,o:{...S.o,...(s.o||{})}}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5200)};
+ let cur={},qsig='',rt;const later=()=>{clearTimeout(rt);rt=setTimeout(render,300)};
+
+ function render(){
+  const R=parseMarkup(S.base),terms=analyzeJob(S.job),o={...S.o,cargo:S.cargo,empresa:S.empresa,sum:S.sum,ans:S.ans,extra:S.extra};
+  const tl=tailor(R,terms,o),T=applyAI(tl.R,S.ai),N=docNodes(T,S.o);
+  const before=score(norm(toTxt(docNodes(R,S.o))),terms,secText(R,['resumo','comp'])),after=score(norm(toTxt(N)),terms,secText(T,['resumo','comp']));
+  const missQ=terms.filter(t=>!score(norm(flat(R)),[t]).h);
+  cur={R,T,N,terms,tl};
+  $('#sc').textContent=after.s;$('#mbar').style.width=after.s+'%';$('#mbase').style.left=before.s+'%';
+  $('#verd').textContent=!terms.length?'Cole uma vaga para começar':after.s>=85?'Forte: boa chance de aparecer no topo':after.s>=70?'Bom: competitivo na triagem':after.s>=55?'Razoável: responda às perguntas abaixo':'Baixo: a vaga pede coisas que o currículo não mostra';
+  $('#k1').textContent=before.s+'/100';$('#k2').textContent=after.rt?after.rg+' de '+after.rt:'–';$('#k3').textContent=after.h+' de '+after.n;$('#k4').textContent=missQ.length;
+  $('#sampleNote').textContent=S.sample?'Exemplo fictício carregado. Anexe o seu currículo e cole a vaga que quiser.':'';
+  const m=S.meta||{};$('#fileSt').innerHTML=m.src==='exemplo'?'Usando o currículo de exemplo. Aceita PDF, Word (.docx) ou texto.':`Lido: <b>${esc(m.name||'arquivo')}</b>. <a href="#base">Conferir o que foi lido</a>`;
+  /* diagnóstico */
+  const dg=diagnose({R,meta:m,job:S.job,terms,before,after,T,N,o});
+  $('#plan').innerHTML=dg.plan.map(([t,h])=>`<li><span>${esc(t)} <a href="${h}">Ir</a></span></li>`).join('');
+  const ic={ok:'✓',warn:'!',bad:'✕'};
+  $('#stages').innerHTML=dg.st.map(s=>`<div class="stg lv-${s.lv}"><div class="n">Etapa ${s.n}</div><h3>${esc(s.t)}</h3><div class="q">${esc(s.q)}</div><ul>${s.items.map(([l,t])=>`<li><b class="i-${l}">${ic[l]}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('');
+  $('#terms').innerHTML=terms.map(t=>`<span class="chip ${after.hit.has(t.e.t)?'y':'n'} ${t.tag==='Obrigatório'?'req':''}">${esc(t.e.t)}<em>${esc(t.tag)}</em></span>`).join('')||'<span class="note">Cole uma vaga.</span>';
+  /* perguntas: só redesenha quando mudam */
+  const ex=expItems(R),sig=missQ.map(t=>t.e.t).join('|')+'#'+ex.map(i=>i.f[0]).join('|');
+  if(sig!==qsig){qsig=sig;drawQs(missQ,ex);drawExtras(ex)}
+  document.querySelectorAll('.qc[data-t]').forEach(el=>{const a=S.ans[el.dataset.t]||{};el.classList.toggle('done',!!a.r&&(a.r!=='exp'||!!(a.txt||'').trim()))});
+  /* novo currículo */
+  $('#cv').innerHTML=toHTML(N,S.ai?[]:tl.info.novos);
+  if(document.activeElement!==$('#sum'))$('#sum').value=(T.secoes.find(s=>s.k==='resumo')||{blocks:[{x:''}]}).blocks[0].x;
+  const I=tl.info,adj=[];
+  if(S.cargo)adj.push(`O resumo abre com o cargo da vaga (“${S.cargo}”)${I.top?' e cita '+I.top+' atividades que a vaga pede':''}.`);
+  if(I.key.length)adj.push(`Linha “Competências-chave” com ${I.key.length} termos escritos como no anúncio.`);
+  if(I.novos.length)adj.push(`${I.novos.length} experiência(s) que você contou entraram nos cargos escolhidos.`);
+  if(I.moved)adj.push(`Tópicos reordenados em ${I.moved} item(ns): o mais ligado à vaga vem primeiro.`);
+  if(I.renamed.length)adj.push('Títulos padronizados: '+I.renamed.map(([a,b])=>`“${a}” → “${b}”`).join(', ')+'.');
+  adj.push('Seções na ordem que o ATS espera, em uma coluna, sem tabelas nem imagens.');
+  if(R.contato.endereco&&!S.o.end)adj.push('Endereço completo retirado; fica cidade e estado.');
+  if(I.cut)adj.push(`Experiências antigas limitadas a ${S.o.maxOld} tópicos.`);
+  $('#adj').innerHTML=adj.map(a=>`<li>${esc(a)}</li>`).join('');
+  $('#aiNote').innerHTML=S.ai?'<div class="aiflag">Usando a versão polida pela IA.</div>':'';
+  $('#exps').innerHTML=ex.map((x,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${S.o.excl[i]?'':'checked'}> <span>${esc(x.f[0])}${x.f.length>2?' — '+esc(x.f[1]):''}</span></label>`).join('');
+  $('#maxOld').value=S.o.maxOld;$('#maxOldV').textContent=S.o.maxOld;$('#endr').checked=!!S.o.end;
+  $('#prompt').value=buildPrompt(tl.R,terms,S.job,o,I.novos);
+  if(document.activeElement!==$('#baseTxt'))$('#baseTxt').value=S.base;
+  save();
+ }
+ const expOpts=(ex,sel)=>ex.map((x,i)=>`<option value="${i}" ${+sel===i?'selected':''}>${esc(x.f[0])}${x.f.length>2?' — '+esc(x.f[1]):''}</option>`).join('');
+ function drawQs(miss,ex){
+  const ord={'Obrigatório':0,'Atribuição':1,'Desejável':2,'Contexto':3};
+  const list=[...miss].sort((a,b)=>ord[a.tag]-ord[b.tag]||b.imp-a.imp).slice(0,14);
+  $('#qs').innerHTML=list.map((t,k)=>{const a=S.ans[t.e.t]||{},nm='q'+k;
+   return `<div class="qc" data-t="${esc(t.e.t)}"><div><b>${esc(t.e.t)}</b><span class="tg ${t.tag==='Obrigatório'?'req':''}">${esc(t.tag)}</span></div>
+   ${t.line?`<blockquote>Na vaga: “${esc(t.line.length>170?t.line.slice(0,170)+'…':t.line)}”</blockquote>`:''}
+   <div class="opts" role="radiogroup">
+    <label><input type="radio" name="${nm}" value="exp" ${a.r==='exp'?'checked':''}> Sim, fiz isso numa experiência</label>
+    <label><input type="radio" name="${nm}" value="comp" ${a.r==='comp'?'checked':''}> Conheço, mas não tenho uma frase para contar</label>
+    <label><input type="radio" name="${nm}" value="no" ${a.r==='no'?'checked':''}> Não tenho</label></div>
+   <div class="qx" ${a.r==='exp'?'':'hidden'}><select aria-label="Em qual experiência">${expOpts(ex,a.alvo)}</select>
+    <textarea placeholder="Uma frase começando com verbo, com o que e quanto. Use a palavra “${esc(t.e.t.toLowerCase())}”.">${esc(a.txt||'')}</textarea><div class="hint"></div></div></div>`}).join('')||'<p class="note">Nada faltando: o currículo cobre todos os termos da vaga.</p>';
+  hints();
+ }
+ function hints(){document.querySelectorAll('.qc[data-t]').forEach(el=>{const t=el.dataset.t,a=S.ans[t]||{},e=LEX.find(x=>x.t===t),h=el.querySelector('.hint');
+  if(h)h.textContent=a.r==='exp'&&a.txt&&e&&!cnt(norm(a.txt),e)?`Dica: use a palavra da vaga, “${t.toLowerCase()}”, para o sistema reconhecer.`:''})}
+ function drawExtras(ex){$('#extras').innerHTML=S.extra.map((x,i)=>`<div class="qx" data-x="${i}" style="margin-bottom:10px"><select aria-label="Em qual experiência">${expOpts(ex,x.alvo)}</select>
+  <textarea placeholder="Ex.: Elaborar a projeção de fluxo de caixa semanal para a diretoria.">${esc(x.txt||'')}</textarea><button data-del="${i}">Remover</button></div>`).join('')}
+ $('#qs').addEventListener('change',e=>{const c=e.target.closest('.qc');if(!c)return;const t=c.dataset.t,a=S.ans[t]=S.ans[t]||{};
+  if(e.target.type==='radio'){a.r=e.target.value;c.querySelector('.qx').hidden=a.r!=='exp';if(a.alvo==null)a.alvo=0}else if(e.target.tagName==='SELECT')a.alvo=+e.target.value;S.ai=null;hints();render()});
+ $('#qs').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const t=e.target.closest('.qc').dataset.t;(S.ans[t]=S.ans[t]||{r:'exp',alvo:0}).txt=e.target.value;S.ai=null;hints();later()});
+ $('#extras').addEventListener('input',e=>{const d=e.target.closest('[data-x]');if(!d)return;const x=S.extra[+d.dataset.x];if(e.target.tagName==='SELECT')x.alvo=+e.target.value;else x.txt=e.target.value;S.ai=null;later()});
+ $('#extras').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const d=e.target.closest('[data-x]');S.extra[+d.dataset.x].alvo=+e.target.value;render()}});
+ $('#extras').addEventListener('click',e=>{const i=e.target.dataset&&e.target.dataset.del;if(i==null)return;S.extra.splice(+i,1);drawExtras(expItems(parseMarkup(S.base)));render()});
+ $('#addExtra').onclick=()=>{S.extra.push({alvo:0,txt:''});drawExtras(expItems(parseMarkup(S.base)));const t=document.querySelectorAll('#extras textarea');t[t.length-1].focus()};
+ $('#commit').onclick=()=>{const R=parseMarkup(S.base),n=applyAnswers(R,S.ans,S.extra);const kept={};for(const[t,a]of Object.entries(S.ans))if(a.r==='no')kept[t]=a;
+  S.base=toMarkup(R);S.ans=kept;S.extra=[];qsig='';render();$('#commitMsg').textContent=n.length||Object.keys(S.ans).length?`Guardado: ${n.length} frase(s) no currículo base.`:'Guardado.'};
+
+ async function dl(name,blob){
+  if(DLP){const d=await DLP;if(d){try{await d.save({filename:name,data:blob});toast('Salvo: '+name)}catch(e){toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível salvar aqui. Use “Copiar texto”.')}return}}
+  try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Gerado: '+name)}catch(e){toast('O download foi bloqueado. Use “Copiar texto”.')}}
+ let DLP=null;try{if(window.claude&&typeof window.claude.use==='function')DLP=window.claude.use('downloads').catch(()=>null)}catch(e){}
+ async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado.')}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Copiado.')}catch(_){toast('Não consegui copiar.')}x.remove()}}
+ const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+ const fname=ext=>(slug(cur.R.nome)||'Curriculo')+'_Curriculo'+(S.empresa?'_'+slug(S.empresa):'')+'.'+ext;
+
+ async function readFile(f){
+  $('#busy').style.display='grid';
+  try{const buf=await f.arrayBuffer();let r;
+   if(/\.pdf$/i.test(f.name)||f.type==='application/pdf')r=await readPdf(buf);
+   else if(/\.docx$/i.test(f.name))r=await readDocx(buf);
+   else if(/\.txt$/i.test(f.name)||f.type.startsWith('text/'))r={lines:new TextDecoder().decode(buf).split(/\r?\n/).map(s=>({s})),meta:{src:'txt',chars:buf.byteLength}};
+   else throw new Error('Formato não suportado. Use PDF, Word (.docx) ou .txt. Se for .doc antigo, salve como .docx.');
+   const R=fromLines(r.lines);r.meta.name=f.name;
+   S.base=toMarkup(R);S.meta=r.meta;S.ans={};S.extra=[];S.sum=null;S.ai=null;S.o.excl={};S.sample=false;qsig='';render();
+   toast(`Currículo lido: ${expItems(R).length} experiências, ${R.secoes.length} seções. Confira em “Currículo lido”.`);
+  }catch(e){toast('Não consegui ler: '+e.message)}finally{$('#busy').style.display='none';$('#file').value=''}
+ }
+ $('#file').onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
+ const dz=$('#drop');['dragenter','dragover'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add('on')}));
+ ['dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove('on')}));
+ dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
+
+ $('#cargo').value=S.cargo;$('#empresa').value=S.empresa;$('#job').value=S.job;
+ $('#go').onclick=()=>{S.job=$('#job').value;S.cargo=$('#cargo').value.trim();S.empresa=$('#empresa').value.trim();S.sum=null;S.ai=null;S.sample=false;qsig='';render();location.hash='diagnostico'};
+ $('#clr').onclick=()=>{$('#job').value='';$('#cargo').value='';$('#empresa').value='';$('#job').focus()};
+ $('#sum').oninput=e=>{S.sum=e.target.value;if(S.ai)S.ai={...S.ai,resumo:e.target.value};later()};
+ $('#regen').onclick=()=>{S.sum=null;if(S.ai)S.ai={...S.ai,resumo:null};$('#sum').value='';render()};
+ $('#exps').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;if(e.target.checked)delete S.o.excl[i];else S.o.excl[i]=1;render()};
+ $('#maxOld').oninput=e=>{S.o.maxOld=+e.target.value;render()};
+ $('#endr').onchange=e=>{S.o.end=e.target.checked;render()};
+ $('#xPdf').onclick=async()=>{try{const b=await makePdf(cur.N);dl(fname('pdf'),b)}catch(e){toast('PDF precisa de internet na primeira vez ('+e.message+'). Use Word ou Copiar texto.')}};
+ $('#xDocx').onclick=()=>dl(fname('docx'),docx(cur.N));
+ $('#xTxt').onclick=()=>dl(fname('txt'),new Blob([toTxt(cur.N)],{type:'text/plain;charset=utf-8'}));
+ $('#xCopy').onclick=()=>copy(toTxt(cur.N));
+ $('#cpPrompt').onclick=()=>copy($('#prompt').value);
+ $('#aiApply').onclick=()=>{try{const j=parseAI($('#aiIn').value),w=auditAI(j,S.base);S.ai=j;S.sum=null;render();const q=(j.perguntas||[]).filter(Boolean);
+   $('#aiRes').innerHTML=(w.length?`<div class="warn"><b>Confira antes de enviar</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<div class="good"><b>Nenhum número ou termo inventado.</b></div>')+(q.length?`<div class="good"><b>Perguntas da IA para você</b><ul>${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');location.hash='novo'}
+  catch(e){$('#aiRes').innerHTML=`<div class="warn">${esc(e.message)}</div>`}};
+ $('#aiDrop').onclick=()=>{S.ai=null;S.sum=null;$('#aiRes').innerHTML='';render()};
+ $('#baseTxt').oninput=e=>{S.base=e.target.value;S.ai=null;later()};
+ $('#bExp').onclick=()=>dl('curriculo_base.txt',new Blob([S.base],{type:'text/plain;charset=utf-8'}));
+ $('#bReset').onclick=()=>{S.base=BASE0;S.meta={src:'exemplo'};S.ans={};S.extra=[];S.sum=null;S.ai=null;qsig='';render()};
+ render();
+}
+if(typeof module!=='undefined')module.exports={analyzeJob,parseMarkup,toMarkup,fromLines,tailor,applyAI,score,docNodes,toTxt,docXml,diagnose,buildPrompt,auditAI,norm,flat,secText,expItems,careerYears,isDateLine,isHeader,splitHead,BASE0,JOB0};
+}
+</script>
+</body>
+</html>
